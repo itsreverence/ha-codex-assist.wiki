@@ -1,14 +1,19 @@
 # Screenshots and UI Tour
 
-This page is intentionally light for now.
+Codex Assist keeps its Home Assistant UI intentionally small: pick a model, tune the system prompt if needed, and manage actual device safety through Home Assistant's Assist exposed-entity settings.
 
-The project should only add screenshots when they teach something useful. Generic settings pages make the docs feel heavier without helping users understand the integration.
+## Options
+
+![Codex Assist options](https://raw.githubusercontent.com/itsreverence/ha-codex-assist/main/assets/codex-assist-options.png)
+
+The options flow loads Codex model choices from the Codex backend when possible, falls back to known model slugs when discovery is unavailable, and still allows a custom model value for newly released or account-specific models.
+
+The integration does not expose a separate safety-mode dropdown. Codex Assist always routes control through Home Assistant's normal Assist LLM tools, so the practical safety boundary is the set of entities you expose to Assist.
 
 ## Screenshots worth adding later
 
-Good candidates:
+Good future candidates:
 
-- Model selector in Codex Assist options.
 - Successful Assist conversation using Codex Assist.
 - Clean Assist exposed-entity screen showing the safety boundary.
 
