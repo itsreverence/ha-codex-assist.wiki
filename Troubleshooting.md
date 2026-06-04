@@ -28,14 +28,15 @@ Start with one exposed light before testing more complicated devices.
 
 ## Auth stops working or model calls return 401
 
-Codex Assist refreshes tokens before model calls, but upstream auth can still be invalidated.
+Codex Assist refreshes tokens before model calls. Upstream auth can still be invalidated before the token's local expiry time, so current releases also retry once after a server `token_invalidated` response. If refresh still fails, Home Assistant should raise a Repair issue and offer reauthentication instead of returning raw auth JSON in the Assist chat.
 
 Try:
 
 1. Open Home Assistant Repairs or the Codex Assist integration page.
 2. Complete the reauth flow if offered.
-3. Restart Home Assistant if the entity remains stuck after reauth.
-4. Check logs for `codex_assist` errors.
+3. Retry with a harmless exposed entity, such as asking whether a light is on and then turning it off.
+4. Restart Home Assistant if the entity remains stuck after reauth.
+5. Check logs for `codex_assist` errors.
 
 ## HACS installed an older version
 

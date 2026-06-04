@@ -10,11 +10,16 @@ The options flow loads Codex model choices from the Codex backend when possible,
 
 The integration does not expose a separate safety-mode dropdown. Codex Assist always routes control through Home Assistant's normal Assist LLM tools, so the practical safety boundary is the set of entities you expose to Assist.
 
+## Assist conversation
+
+![Codex Assist light control chat](https://raw.githubusercontent.com/itsreverence/ha-codex-assist/main/assets/codex-assist-light-control.png)
+
+This shows Codex Assist using Home Assistant's Assist pipeline to answer an exposed-entity state question, then perform a simple follow-up action. Device access still comes from Home Assistant's Assist exposed entities, not a raw unrestricted service bridge.
+
 ## Screenshots worth adding later
 
 Good future candidates:
 
-- Successful Assist conversation using Codex Assist.
 - Clean Assist exposed-entity screen showing the safety boundary.
 
 Screenshots that probably do not earn space:
