@@ -9,7 +9,13 @@ Codex Assist lets Home Assistant Assist use OpenAI Codex / ChatGPT through Codex
 - [Safe Entity Exposure](Safe-Entity-Exposure) — decide what Assist should be allowed to see or control.
 - [Troubleshooting](Troubleshooting) — fix missing entities, auth failures, and control issues.
 - [Compatibility and Limitations](Compatibility-and-Limitations) — current support boundaries and upstream Codex caveats.
-- [Screenshots and UI Tour](Screenshots-and-UI-Tour) — reserved for screenshots that actually explain useful behavior.
+- [Screenshots and UI Tour](Screenshots-and-UI-Tour) — see the options flow and a safe exposed-light control example.
+
+## Support
+
+- Setup and usage questions: start with this wiki and the repository [support guide](https://github.com/itsreverence/ha-codex-assist/blob/main/SUPPORT.md).
+- Bugs and feature requests: use the repository [issue forms](https://github.com/itsreverence/ha-codex-assist/issues/new/choose).
+- Vulnerabilities or exposed credentials: follow the [security policy](https://github.com/itsreverence/ha-codex-assist/blob/main/SECURITY.md) and do not post sensitive details publicly.
 
 ## Canonical project docs
 

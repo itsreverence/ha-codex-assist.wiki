@@ -16,25 +16,4 @@ The integration does not expose a separate safety-mode dropdown. Codex Assist al
 
 This shows Codex Assist using Home Assistant's Assist pipeline to answer an exposed-entity state question, then perform a simple follow-up action. Device access still comes from Home Assistant's Assist exposed entities, not a raw unrestricted service bridge.
 
-## Screenshots worth adding later
-
-Good future candidates:
-
-- Clean Assist exposed-entity screen showing the safety boundary.
-
-Screenshots that probably do not earn space:
-
-- generic integration card
-- generic HACS install page
-- noisy redacted entity lists
-- failed conversation/error screenshots unless used in troubleshooting
-
-## Screenshot rules
-
-Before publishing screenshots:
-
-- remove or crop private URLs
-- hide tokens, codes, and account details
-- avoid private device names where possible
-- prefer dark-mode screenshots if they fit the docs style
-- keep the README lean; put extra UI tour material here
+Before sharing screenshots, remove or crop private URLs, account details, tokens, device codes, and private entity or dashboard names.

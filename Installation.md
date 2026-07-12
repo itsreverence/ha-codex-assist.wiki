@@ -1,6 +1,6 @@
 # Installation
 
-This page is the user-facing install walkthrough. For the shortest version, use the repository [README](https://github.com/itsreverence/ha-codex-assist#install-with-hacs).
+This page is the user-facing install walkthrough. For the shortest version, use the repository [README](https://github.com/itsreverence/ha-codex-assist#quick-install).
 
 ## Requirements
 
