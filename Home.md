@@ -4,7 +4,7 @@ Codex Assist lets Home Assistant Assist use OpenAI Codex / ChatGPT through Codex
 
 ## Start here
 
-- [Installation](Installation) — add the HACS custom repository, install, restart, and configure Codex Assist.
+- [Installation](Installation) — install from the default HACS catalog, restart, and configure Codex Assist.
 - [Choosing a Model](Choosing-a-Model) — understand model selection, fallback slugs, and custom values.
 - [Safe Entity Exposure](Safe-Entity-Exposure) — decide what Assist should be allowed to see or control.
 - [Troubleshooting](Troubleshooting) — fix missing entities, auth failures, and control issues.
@@ -24,6 +24,8 @@ Some docs should stay in the repository because they are versioned with code and
 - [README](https://github.com/itsreverence/ha-codex-assist#readme) — short install/value overview.
 - [Security Policy](https://github.com/itsreverence/ha-codex-assist/blob/main/SECURITY.md) — canonical security stance and vulnerability reporting.
 - [Architecture](https://github.com/itsreverence/ha-codex-assist/blob/main/docs/ARCHITECTURE.md) — implementation flow.
-- [Workflow](https://github.com/itsreverence/ha-codex-assist/blob/main/docs/WORKFLOW.md) — development and release process.
+- [Contributing](https://github.com/itsreverence/ha-codex-assist/blob/main/CONTRIBUTING.md) — development setup and pull-request expectations.
+- [Testing](https://github.com/itsreverence/ha-codex-assist/blob/main/docs/TESTING.md) — local and Home Assistant verification.
+- [Releasing](https://github.com/itsreverence/ha-codex-assist/blob/main/docs/RELEASING.md) — maintainer release process.
 
 Use this wiki as the friendly manual. Use repo docs as the canonical source for code-tied behavior.

@@ -11,18 +11,14 @@ This page is the user-facing install walkthrough. For the shortest version, use 
 
 ## Install through HACS
 
-1. Open **HACS** in Home Assistant.
-2. Open the three-dot menu.
-3. Choose **Custom repositories**.
-4. Add this repository URL:
+Codex Assist is included in HACS by default. You do not need to add its GitHub repository as a custom repository.
 
-   ```text
-   https://github.com/itsreverence/ha-codex-assist
-   ```
+1. Open **HACS → Integrations** in Home Assistant.
+2. Search for **Codex Assist**.
+3. Open the result and select **Download**.
+4. Restart Home Assistant.
 
-5. Set the category to **Integration**.
-6. Install **Codex Assist**.
-7. Restart Home Assistant.
+If Codex Assist does not appear immediately after a new release or HACS catalog change, refresh HACS data and try again later.
 
 ## Add the integration
 
@@ -31,6 +27,8 @@ This page is the user-facing install walkthrough. For the shortest version, use 
 3. Search for **Codex Assist**.
 4. Follow the device-code sign-in flow.
 5. When prompted, sign in with the ChatGPT/Codex account you want Home Assistant to use.
+
+Before signing in, enable **ChatGPT Settings → Security → Enable device code authorization for Codex** if that option is available on your account.
 
 Do not paste tokens, cookies, or browser session values into Home Assistant. The integration should guide you through device-code sign-in.
 
@@ -50,4 +48,4 @@ After setup:
 
 ## After updates
 
-HACS custom integrations usually need a Home Assistant restart after installation or update. If `conversation.codex_assist` does not appear after an update, restart first, then check logs.
+HACS integrations usually need a Home Assistant restart after installation or update. If `conversation.codex_assist` does not appear after an update, restart first, then check logs.
