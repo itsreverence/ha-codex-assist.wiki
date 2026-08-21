@@ -5,7 +5,7 @@ Codex Assist is experimental pre-1.0 software.
 ## Current support target
 
 - Home Assistant `2026.5.0` or newer.
-- HACS custom repository installation.
+- Installation from the default HACS integration catalog.
 - ChatGPT/Codex account sign-in through device-code auth.
 - Native Home Assistant Assist conversation-agent registration.
 - Home Assistant Assist LLM API tool calls for exposed-entity control.
