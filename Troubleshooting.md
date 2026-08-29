@@ -2,41 +2,79 @@
 
 ## `conversation.codex_assist` does not appear
 
-Try this first:
-
 1. Restart Home Assistant after installing or updating.
 2. Confirm **Codex Assist** appears under **Settings → Devices & services**.
 3. Reload the config entry if the integration exists but the conversation entity is missing.
 4. Check Home Assistant logs for `codex_assist` setup errors.
 
-## Codex Assist appears but is not used by Assist
+## Codex Assist appears but Assist does not use it
 
-Confirm your Assist pipeline uses Codex Assist as the conversation agent. Installing the integration is not always enough; the pipeline must be configured to use it.
+Confirm the selected Assist pipeline uses Codex Assist as its conversation agent. Installing the integration does not automatically change every pipeline.
 
 ## The agent answers but cannot control devices
 
-Usually this is an Assist exposure issue.
+This is usually an Assist exposure or naming issue. Check that:
 
-Check:
-
-- the target entity is exposed to Assist
-- the entity is available in Home Assistant
-- the device can be controlled manually from Home Assistant
-- the request uses a clear name or alias
+- the target entity is exposed to Assist;
+- the entity is available in Home Assistant;
+- the device works when controlled manually;
+- the request uses a clear name or alias.
 
 Start with one exposed light before testing more complicated devices.
 
-## Auth stops working or model calls return 401
+## Authentication stops working or model calls return 401
 
-Codex Assist refreshes tokens before model calls. Upstream auth can still be invalidated before the token's local expiry time, so current releases also retry once after a server `token_invalidated` response. If refresh still fails, Home Assistant should raise a Repair issue and offer reauthentication instead of returning raw auth JSON in the Assist chat.
-
-Try:
+Codex Assist refreshes tokens before model calls. Upstream authentication can still be invalidated early, so current releases retry once after a server `token_invalidated` response. If refresh still fails, Home Assistant should offer reauthentication instead of returning raw authentication data in Assist.
 
 1. Open Home Assistant Repairs or the Codex Assist integration page.
-2. Complete the reauth flow if offered.
-3. Retry with a harmless exposed entity, such as asking whether a light is on and then turning it off.
-4. Restart Home Assistant if the entity remains stuck after reauth.
+2. Complete reauthentication if offered.
+3. Retry a simple prompt.
+4. Restart Home Assistant if the entity remains stuck after reauthentication.
 5. Check logs for `codex_assist` errors.
+
+Do not fix authentication by copying tokens or cookies from Codex CLI, an editor, or a browser session.
+
+## A model is missing or stopped working
+
+Open Codex Assist options and choose another discovered model. If discovery fails, the integration keeps a fallback list and accepts a custom model slug. See [Choosing a Model](Choosing-a-Model).
+
+A model can appear in a list but still reject a feature for your account. Test a basic text prompt before testing hosted search or image generation.
+
+## Hosted web search fails
+
+1. Confirm **Enable hosted web search** is turned on in Codex Assist options.
+2. Test an ordinary prompt with the same model. If that also fails, fix the model or authentication issue first.
+3. Ask a clearly current question that requires search.
+4. Check logs for a capability, authentication, quota, timeout, or transport error.
+5. Try another discovered model if the current model does not support search for your account.
+
+Search is an upstream capability and may vary by model or account. Do not repeatedly retry quota or authentication failures.
+
+## Search answers have no source card
+
+Codex Assist only displays links from structured citation annotations returned by the backend. It discards malformed or unsafe URLs and does not guess citations from prose.
+
+If a search answer has no source card, check logs and try a focused current-information question. Do not treat a generated `Sources` paragraph as equivalent to a validated citation card.
+
+## AI Task is unavailable or fails
+
+1. Confirm the Codex Assist AI Task entity is enabled and available.
+2. Test a plain text-generation task before structured data or image generation.
+3. If a structured task fails, simplify the schema and check logs for validation details.
+4. If image generation fails, verify that the selected model and account support it, then review the configured image quality and size.
+5. Reauthenticate if both Assist and AI Task fail with authentication errors.
+
+## Image attachments are rejected
+
+Attachments are supported on AI Task surfaces that advertise image input. A normal Assist chat may not show an upload button.
+
+Use no more than four image files. Each file must be 10 MiB or smaller, and the combined size must not exceed 20 MiB. Confirm Home Assistant can read the files before retrying.
+
+## The response times out
+
+Codex Assist allows a long streaming read interval, but the backend, network, proxy, or Home Assistant pipeline can still fail. Check the first recorded exception in Home Assistant logs. A blank transport message should include its exception class in current releases.
+
+Retry once only when the error looks transient. Reauthenticate for authentication failures and stop retrying quota or unsupported-feature errors.
 
 ## HACS installed an older version
 
@@ -44,4 +82,6 @@ HACS may cache available releases. Refresh HACS, confirm the release version, in
 
 ## Where to report issues
 
-Open a GitHub issue for normal bugs. Do not post tokens, cookies, private logs, or Home Assistant secrets publicly. For sensitive reports, follow the repository [Security Policy](https://github.com/itsreverence/ha-codex-assist/blob/main/SECURITY.md).
+Open a GitHub issue for normal bugs. Include the Home Assistant version, Codex Assist version, selected model, the failing feature, and redacted logs.
+
+Do not post tokens, cookies, device codes, private URLs, config entries, or unredacted screenshots. For sensitive reports, follow the repository [Security Policy](https://github.com/itsreverence/ha-codex-assist/blob/main/SECURITY.md).

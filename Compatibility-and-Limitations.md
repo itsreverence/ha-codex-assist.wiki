@@ -4,34 +4,42 @@ Codex Assist is experimental pre-1.0 software.
 
 ## Current support target
 
-- Home Assistant `2026.5.0` or newer.
+- Home Assistant `2026.6.0` or newer.
 - Installation from the default HACS integration catalog.
-- ChatGPT/Codex account sign-in through device-code auth.
+- ChatGPT or Codex account sign-in through device-code auth.
 - Native Home Assistant Assist conversation-agent registration.
+- Native Home Assistant AI Task registration.
 - Home Assistant Assist LLM API tool calls for exposed-entity control.
+- Optional hosted web search with validated visual citations.
+- Structured AI Task output, supported image attachments, and image generation.
 
 ## Important caveat
 
 This project is not affiliated with OpenAI or Home Assistant.
 
-It follows the authentication approach used by the official OpenAI Codex CLI, but the downstream Codex service interface is not currently presented as a stable public third-party API for Home Assistant integrations. Compatibility may change with upstream Codex updates.
+It follows the authentication approach used by the official OpenAI Codex CLI, but the downstream Codex service interface is not presented as a stable public third-party API for Home Assistant integrations. Model availability, request fields, and streamed event shapes may change with upstream Codex updates.
 
 ## What Codex Assist is not
 
 Codex Assist is not:
 
-- the official Home Assistant OpenAI Conversation integration
-- an OpenAI API-key based integration
-- a raw Home Assistant service-call bridge
-- a bypass around Assist exposed-entity controls
+- the official Home Assistant OpenAI Conversation integration;
+- an OpenAI API-key integration;
+- a raw Home Assistant service-call bridge;
+- a bypass around Assist exposed-entity controls;
+- a separate attachment-upload server;
+- a guarantee that every ChatGPT plan or model supports every backend feature.
 
 ## Known limitations
 
-- Model availability can change upstream.
-- Reauth may be needed if Codex invalidates a token.
-- Real-world device control depends on Home Assistant entity exposure and device reliability.
-- The integration should be tested carefully before daily household use.
+- Model and feature availability can change upstream or vary by account.
+- Reauthentication may be needed if Codex invalidates a token.
+- Hosted web search is an upstream capability and may be unavailable for a selected model or account.
+- Visible citations depend on structured annotations returned by the backend. Codex Assist does not guess source links from model prose.
+- A normal Assist chat may not expose an attachment button. Attachment testing should use an AI Task surface that advertises attachment support.
+- Image attachments are limited to four files, 10 MiB per file, and 20 MiB total.
+- Real device control depends on Home Assistant entity exposure, aliases, and device reliability.
 
 ## Release maturity
 
-The project is still early. Prefer harmless devices and read-only questions until your local setup is proven.
+Start with harmless devices and read-only questions. Prove ordinary Assist behavior before enabling hosted search or using Codex Assist in household automations.

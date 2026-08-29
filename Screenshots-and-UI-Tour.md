@@ -1,19 +1,29 @@
 # Screenshots and UI Tour
 
-Codex Assist keeps its Home Assistant UI intentionally small: pick a model, tune the system prompt if needed, and manage actual device safety through Home Assistant's Assist exposed-entity settings.
+Codex Assist uses Home Assistant's normal integration, Assist, and AI Task surfaces. Device safety stays in Home Assistant's Assist exposed-entity settings rather than a separate Codex Assist safety mode.
 
 ## Options
 
 ![Codex Assist options](https://raw.githubusercontent.com/itsreverence/ha-codex-assist/main/assets/codex-assist-options.png)
 
-The options flow loads Codex model choices from the Codex backend when possible, falls back to known model slugs when discovery is unavailable, and still allows a custom model value for newly released or account-specific models.
+The options flow includes:
 
-The integration does not expose a separate safety-mode dropdown. Codex Assist always routes control through Home Assistant's normal Assist LLM tools, so the practical safety boundary is the set of entities you expose to Assist.
+- chat model and system prompt;
+- reasoning effort and reasoning summary;
+- text verbosity;
+- optional hosted web search;
+- image quality and image size for AI Task image generation.
+
+The screenshot is cropped to the integration dialog and contains no private Home Assistant host, dashboard, account, or entity details.
 
 ## Assist conversation
 
 ![Codex Assist light control chat](https://raw.githubusercontent.com/itsreverence/ha-codex-assist/main/assets/codex-assist-light-control.png)
 
-This shows Codex Assist using Home Assistant's Assist pipeline to answer an exposed-entity state question, then perform a simple follow-up action. Device access still comes from Home Assistant's Assist exposed entities, not a raw unrestricted service bridge.
+This example uses an Assist pipeline to answer a state question and perform a simple follow-up action. Device access comes from Home Assistant's Assist exposed entities, not an unrestricted service bridge.
 
-Before sharing screenshots, remove or crop private URLs, account details, tokens, device codes, and private entity or dashboard names.
+## Hosted-search results
+
+When hosted web search is enabled and used, validated links appear in a separate source card. The integration instructs the model to omit raw URLs and generated source sections from spoken output. The project does not publish a staged search screenshot as proof of that behavior. Current search handling is covered by tests and release acceptance checks.
+
+Before sharing your own screenshots, crop or redact private URLs, account details, tokens, device codes, dashboard names, and private entities.
