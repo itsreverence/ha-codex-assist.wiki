@@ -46,7 +46,7 @@ Open **Settings → Devices & services → Codex Assist → Configure**. The for
 
 ![Codex Assist settings overview](https://raw.githubusercontent.com/itsreverence/ha-codex-assist/main/assets/codex-assist-settings-overview.png)
 
-This is a documentation overview of the grouping, not a staged Home Assistant screenshot.
+This is the native Home Assistant options dialog from Codex Assist v0.4.2. It is cropped to exclude private dashboard and account details.
 
 ### Everyday settings
 

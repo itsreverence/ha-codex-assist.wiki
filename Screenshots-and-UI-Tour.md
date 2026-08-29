@@ -6,7 +6,7 @@ Codex Assist uses Home Assistant's normal integration, Assist, and AI Task surfa
 
 ![Codex Assist settings overview](https://raw.githubusercontent.com/itsreverence/ha-codex-assist/main/assets/codex-assist-settings-overview.png)
 
-This documentation graphic mirrors the options hierarchy without presenting a staged Home Assistant screen as live evidence:
+This native Home Assistant dialog shows the options hierarchy in Codex Assist v0.4.2:
 
 - **Everyday settings** stays open with chat model, response length, and hosted web search.
 - **Advanced chat settings** starts collapsed with system prompt and reasoning effort.
