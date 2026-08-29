@@ -42,35 +42,31 @@ Image attachments are limited to four files, 10 MiB per file, and 20 MiB total. 
 
 ## Integration options
 
-Open **Settings → Devices & services → Codex Assist → Configure**.
+Open **Settings → Devices & services → Codex Assist → Configure**. The form keeps everyday controls visible and collapses the less common groups.
 
-### Chat model
+![Codex Assist settings overview](https://raw.githubusercontent.com/itsreverence/ha-codex-assist/main/assets/codex-assist-settings-overview.png)
 
-Choose from models discovered for the signed-in account or use one of the fallback values. Advanced users can enter a custom model slug. See [Choosing a Model](Choosing-a-Model).
+This is a documentation overview of the grouping, not a staged Home Assistant screenshot.
 
-### System prompt
+### Everyday settings
 
-Sets the standing instruction for the conversation agent. Start with the default. Keep custom prompts short and avoid telling the model to bypass Home Assistant's normal safety controls.
+- **Chat model** chooses from models discovered for the signed-in account or one of the fallback values. See [Choosing a Model](Choosing-a-Model).
+- **Response length** guides how concise or detailed normal text and voice answers should be.
+- **Hosted web search** allows current-information searches. It is off by default. Enabling it changes what data can leave Home Assistant for a request, so review the [security policy](https://github.com/itsreverence/ha-codex-assist/blob/main/SECURITY.md).
 
-### Reasoning effort
+### Advanced chat settings
 
-Controls how much reasoning the selected model should use when that model supports the setting. Higher effort can take longer or use more of the account's allowance.
+- **System prompt** sets the standing instruction for the conversation agent. Start with the default and keep custom prompts short.
+- **Reasoning effort** controls how much reasoning a supported model should use. Higher effort can take longer or consume more of the account's allowance.
 
-### Reasoning summary
+The backend reasoning-summary preference is not shown as a normal option because Codex Assist does not expose that summary as a useful Home Assistant result. Existing stored values remain compatible.
 
-Controls whether the backend returns a reasoning summary when supported. This is not a full hidden chain of thought.
+### Image-generation defaults
 
-### Text verbosity
+- **Image quality** controls the default quality for AI Task image generation.
+- **Image size** chooses square, landscape, or portrait output.
 
-Guides how concise or detailed the answer should be. Voice users usually get better results from shorter responses.
-
-### Hosted web search
-
-Allows the backend to search the web for current information. It is off by default. Enabling it changes what data can leave Home Assistant for a request, so review the [security policy](https://github.com/itsreverence/ha-codex-assist/blob/main/SECURITY.md).
-
-### Image quality and image size
-
-Set the defaults used for AI Task image generation. The available values are curated to match the integration's supported backend request shapes.
+The available values are curated to match the integration's supported backend request shapes.
 
 ## Shared authentication
 

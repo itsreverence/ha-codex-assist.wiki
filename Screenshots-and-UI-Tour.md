@@ -2,19 +2,17 @@
 
 Codex Assist uses Home Assistant's normal integration, Assist, and AI Task surfaces. Device safety stays in Home Assistant's Assist exposed-entity settings rather than a separate Codex Assist safety mode.
 
-## Options
+## Settings overview
 
-![Codex Assist options](https://raw.githubusercontent.com/itsreverence/ha-codex-assist/main/assets/codex-assist-options.png)
+![Codex Assist settings overview](https://raw.githubusercontent.com/itsreverence/ha-codex-assist/main/assets/codex-assist-settings-overview.png)
 
-The options flow includes:
+This documentation graphic mirrors the options hierarchy without presenting a staged Home Assistant screen as live evidence:
 
-- chat model and system prompt;
-- reasoning effort and reasoning summary;
-- text verbosity;
-- optional hosted web search;
-- image quality and image size for AI Task image generation.
+- **Everyday settings** stays open with chat model, response length, and hosted web search.
+- **Advanced chat settings** starts collapsed with system prompt and reasoning effort.
+- **Image-generation defaults** starts collapsed with image quality and image size.
 
-The screenshot is cropped to the integration dialog and contains no private Home Assistant host, dashboard, account, or entity details.
+Reasoning summary is no longer shown as a normal option because Codex Assist does not expose it as a useful Home Assistant result. Existing stored values remain compatible.
 
 ## Assist conversation
 
