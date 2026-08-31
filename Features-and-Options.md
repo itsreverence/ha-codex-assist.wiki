@@ -46,7 +46,7 @@ Open **Settings → Devices & services → Codex Assist → Configure**. The for
 
 ![Codex Assist settings overview](https://raw.githubusercontent.com/itsreverence/ha-codex-assist/main/assets/codex-assist-settings-overview.png)
 
-This is the native Home Assistant options dialog from Codex Assist v0.4.2. It is cropped to exclude private dashboard and account details.
+This is the native Home Assistant options dialog from Codex Assist v0.4.3. It is cropped to exclude private dashboard and account details.
 
 ### Everyday settings
 
@@ -56,7 +56,7 @@ This is the native Home Assistant options dialog from Codex Assist v0.4.2. It is
 
 ### Advanced chat settings
 
-- **System prompt** sets the standing instruction for the conversation agent. Start with the default and keep custom prompts short.
+- **System prompt** sets standing instructions for the conversation agent. Its multiline editor supports longer Markdown prompts. Start with the default and add only the guidance you need.
 - **Reasoning effort** controls how much reasoning a supported model should use. Higher effort can take longer or consume more of the account's allowance.
 
 The backend reasoning-summary preference is not shown as a normal option because Codex Assist does not expose that summary as a useful Home Assistant result. Existing stored values remain compatible.
