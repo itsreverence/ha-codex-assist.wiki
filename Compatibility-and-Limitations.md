@@ -13,6 +13,14 @@ Codex Assist is experimental pre-1.0 software.
 - Optional hosted web search with validated visual citations.
 - Structured AI Task output, supported image attachments, and image generation.
 
+## Home Assistant 2026.9
+
+Use Codex Assist `0.4.4` or newer with Home Assistant 2026.9. This release
+matches schema conversion to the running Home Assistant version for both Assist
+tools and structured AI Tasks. Home Assistant 2026.6.0 remains the minimum.
+Automated compatibility checks cover 2026.6.0, 2026.8.3, and 2026.9.0, including
+older versions with both schema libraries installed.
+
 ## Important caveat
 
 This project is not affiliated with OpenAI or Home Assistant.

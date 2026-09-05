@@ -1,5 +1,21 @@
 # Troubleshooting
 
+## Setup or tool handling fails after updating to Home Assistant 2026.9
+
+Codex Assist 0.4.3 can fail with `No module named 'voluptuous_openapi'`, followed
+by `Platform codex_assist.ai_task not found`. Installing the old library alone
+can leave Assist failing with `'_Unsupported' object is not iterable`.
+
+Update to Codex Assist `0.4.4` or newer through HACS and restart Home Assistant
+Core. You can keep the existing integration, sign-in, and settings. If you
+manually edited the manifest as a workaround, redownload the integration to
+restore the release files before restarting.
+
+Home Assistant 2026.9 changed its schema converter. The fix uses the converter
+paired with Home Assistant's serializer for both Assist tools and structured
+AI Tasks. It does not require downgrading Home Assistant or manually installing
+Python packages. See [issue #33](https://github.com/itsreverence/ha-codex-assist/issues/33).
+
 ## `conversation.codex_assist` does not appear
 
 1. Restart Home Assistant after installing or updating.
