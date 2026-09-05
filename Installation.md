@@ -46,7 +46,7 @@ Do not paste tokens, cookies, or browser session values into Home Assistant. The
 
 ## Review the options
 
-After device-code sign-in, choose a chat model from your account’s discovered list. New setups prefer `gpt-5.6-terra` when it is listed.
+After device-code sign-in, choose a chat model from your account’s discovered list. New setups preselect the first model in the account’s priority order.
 
 Open **Settings → Devices & services → Codex Assist → Configure** to choose the model, prompt, reasoning controls, hosted web search, and image-generation defaults.
 
