@@ -52,7 +52,7 @@ Do not fix authentication by copying tokens or cookies from Codex CLI, an editor
 
 ## A model is missing or stopped working
 
-Open Codex Assist options and choose another discovered model. If discovery fails, the integration keeps a fallback list and accepts a custom model slug. See [Choosing a Model](Choosing-a-Model).
+Open Codex Assist options to refresh the account’s model list and choose a replacement. If refresh fails, the form uses the last successful list from this session, or explicitly unverified fallback suggestions when no cache exists. A saved model missing from the list is labeled and kept until you replace it; the picker does not accept arbitrary new model IDs. See [Choosing a Model](Choosing-a-Model).
 
 A model can appear in a list but still reject a feature for your account. Test a basic text prompt before testing hosted search or image generation.
 

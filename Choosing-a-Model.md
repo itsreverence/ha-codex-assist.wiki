@@ -1,33 +1,44 @@
 # Choosing a Model
 
-Codex Assist sends requests to the Codex backend using a model slug. The goal is to make model selection easy without trapping advanced users when OpenAI changes available models.
+Codex Assist retrieves the chat-model list using its own ChatGPT/Codex sign-in.
+It filters hidden models, removes duplicates, and follows the backend's priority
+order. It does not invent model IDs, add `-pro` variants, or insert a hardcoded
+model into a successful discovery result. New models can appear without updating
+the integration.
 
-## Model selector behavior
+During first setup, sign in before choosing a model. `gpt-5.6-terra` is preselected
+when it is listed; otherwise the first returned model is preselected. Existing
+configured models are not migrated automatically.
 
-In versions with the model selector:
+The list refreshes when you open options and every six hours while the integration
+is loaded. Repeated opens within 30 seconds reuse the cache. Failed requests have
+a 60-second retry backoff. Discovery does not run on every voice request or block
+integration startup.
 
-- During first setup, Codex Assist shows a curated fallback list because the account is not authenticated yet.
-- In the options flow, Codex Assist tries to load available models from the Codex backend for the signed-in account.
-- Hidden backend models are filtered out.
-- Backend priority is used when available.
-- Known Codex-compatible fallback slugs remain available if discovery fails.
-- Custom values are still supported for advanced users.
+| Result | What the picker shows |
+| --- | --- |
+| Successful discovery | Only visible models returned for the account. |
+| Recent cached result | The last successful list, labeled as cached. |
+| Failed refresh with a cache | The cached list with an outdated-list warning. |
+| Failed discovery without a cache | A small list of suggestions, explicitly unverified for the account. |
+| Successful empty list | No suggested models; new setup can retry later. |
+| Saved model absent from the list | The saved choice labeled “saved; not currently listed,” without replacing it. |
 
-## Why keep custom values?
+The cache is isolated per integration entry and held only in memory. Restarting
+Home Assistant discards it. Signing in again clears it, including pending results
+from the old sign-in. Credentials continue to be owned and refreshed by the
+integration; discovery does not borrow tokens from other tools.
 
-Codex model availability can change upstream. If a new model slug works before the discovery list catches up, custom values let you test it without waiting for a new release.
+A listed model can still reject a request or lack a particular feature. If a saved
+model stops working, open options and choose a replacement. Codex Assist does not
+silently select another model or automatically replay a device-control request.
+The normal dropdown does not accept arbitrary model IDs. Image-generation models
+remain separate from chat-model discovery.
 
-## Recommended approach
+OpenAI documents the retirement of `gpt-5.4` and `gpt-5.4-mini` for Codex with
+ChatGPT sign-in, recommending Terra and Luna respectively. This does not affect
+API-key availability. See the [official model guidance](https://learn.chatgpt.com/docs/models#other-models).
 
-Most users should pick from the dropdown and leave the prompt alone at first.
-
-Advanced users can change the model when they want to compare speed, cost/usage behavior, or response quality across available Codex models.
-
-## If a model stops working
-
-Try this order:
-
-1. Open Codex Assist options and select another listed model.
-2. Save options and test a simple Assist prompt.
-3. If all models fail with auth errors, complete reauth from Home Assistant Repairs or the integration page.
-4. If the backend appears changed, check the project issues and latest release notes.
+The downstream Codex model-discovery endpoint is not a stable public third-party
+API contract. Cached results and fallback suggestions allow settings to remain
+usable during outages; they do not guarantee account access.

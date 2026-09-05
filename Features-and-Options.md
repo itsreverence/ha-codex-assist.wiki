@@ -46,11 +46,11 @@ Open **Settings → Devices & services → Codex Assist → Configure**. The for
 
 ![Codex Assist settings overview](https://raw.githubusercontent.com/itsreverence/ha-codex-assist/main/assets/codex-assist-settings-overview.png)
 
-This is the native Home Assistant options dialog from Codex Assist v0.4.3. It is cropped to exclude private dashboard and account details.
+This example shows the options layout from v0.4.3. Current versions also label the source of the discovered model list and flag saved models that are no longer listed. Model names shown in this older image are not availability recommendations.
 
 ### Everyday settings
 
-- **Chat model** chooses from models discovered for the signed-in account or one of the fallback values. See [Choosing a Model](Choosing-a-Model).
+- **Chat model** chooses from the signed-in account’s discovered models. Cached results and unverified fallback suggestions are labeled. An absent saved model remains selected until you replace it. See [Choosing a Model](Choosing-a-Model).
 - **Response length** guides how concise or detailed normal text and voice answers should be.
 - **Hosted web search** allows current-information searches. It is off by default. Enabling it changes what data can leave Home Assistant for a request, so review the [security policy](https://github.com/itsreverence/ha-codex-assist/blob/main/SECURITY.md).
 

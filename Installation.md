@@ -46,6 +46,8 @@ Do not paste tokens, cookies, or browser session values into Home Assistant. The
 
 ## Review the options
 
+After device-code sign-in, choose a chat model from your account’s discovered list. New setups prefer `gpt-5.6-terra` when it is listed.
+
 Open **Settings → Devices & services → Codex Assist → Configure** to choose the model, prompt, reasoning controls, hosted web search, and image-generation defaults.
 
 Hosted web search is off by default. Leave it off until ordinary Assist requests work. See [Features and Options](Features-and-Options) for what each setting does.
