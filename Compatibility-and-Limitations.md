@@ -13,6 +13,13 @@ Codex Assist is experimental pre-1.0 software.
 - Optional hosted web search with validated visual citations.
 - Structured AI Task output, supported image attachments, and image generation.
 
+## Home Assistant 2026.10
+
+Use Codex Assist `0.4.7` or newer with Home Assistant 2026.10. Earlier versions
+fail to load the conversation agent and AI Task entity because Home Assistant
+removed its old schema-converter helpers. Home Assistant 2026.6.0 remains the
+minimum supported version.
+
 ## Home Assistant 2026.9
 
 Use Codex Assist `0.4.4` or newer with Home Assistant 2026.9. This release

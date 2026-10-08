@@ -1,5 +1,15 @@
 # Troubleshooting
 
+## Setup fails after updating to Home Assistant 2026.10
+
+Codex Assist versions before `0.4.7` fail to load the conversation agent and
+AI Task entity on Home Assistant 2026.10. Logs may mention that
+`homeassistant.helpers.llm` has no attribute `to_openapi` or `convert`.
+
+Update to Codex Assist `0.4.7` or newer through HACS and restart Home Assistant.
+You can keep your existing sign-in and settings. See
+[issue #46](https://github.com/itsreverence/ha-codex-assist/issues/46).
+
 ## Setup or tool handling fails after updating to Home Assistant 2026.9
 
 Codex Assist 0.4.3 can fail with `No module named 'voluptuous_openapi'`, followed
