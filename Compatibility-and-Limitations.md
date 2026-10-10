@@ -10,7 +10,7 @@ Codex Assist is experimental pre-1.0 software.
 - Native Home Assistant Assist conversation-agent registration.
 - Native Home Assistant AI Task registration.
 - Home Assistant Assist LLM API tool calls for exposed-entity control.
-- Optional hosted web search with validated visual citations.
+- Optional web search with validated source metadata; client rendering is separate.
 - Structured AI Task output, supported image attachments, and image generation.
 
 ## Home Assistant 2026.10
@@ -20,13 +20,15 @@ fail to load the conversation agent and AI Task entity because Home Assistant
 removed its old schema-converter helpers. Home Assistant 2026.6.0 remains the
 minimum supported version.
 
+Codex Assist `0.4.8` also uses Home Assistant's current `ToolResult.data` API instead of relying on the deprecated chat-log property. Older supported versions keep their compatibility path.
+
 ## Home Assistant 2026.9
 
 Use Codex Assist `0.4.4` or newer with Home Assistant 2026.9. This release
 matches schema conversion to the running Home Assistant version for both Assist
 tools and structured AI Tasks. Home Assistant 2026.6.0 remains the minimum.
-Automated compatibility checks cover 2026.6.0, 2026.8.3, and 2026.9.0, including
-older versions with both schema libraries installed.
+Automated compatibility checks cover 2026.6.0, 2026.8.3, 2026.9.0, and 2026.10.0,
+including older versions with both schema libraries installed.
 
 ## Important caveat
 
@@ -49,8 +51,8 @@ Codex Assist is not:
 
 - Model and feature availability can change upstream or vary by account.
 - Reauthentication may be needed if Codex invalidates a token.
-- Hosted web search is an upstream capability and may be unavailable for a selected model or account.
-- Visible citations depend on structured annotations returned by the backend. Codex Assist does not guess source links from model prose.
+- Since 0.4.8, web search uses Codex's undocumented standalone endpoint. Built-in search still worked in one live control; this is not evidence that OpenAI retired it.
+- Source metadata lists retrieved results, not necessarily claim-linked citations. The previously inspected stock Assist browser did not render the Sources card. Other clients require separate testing.
 - A normal Assist chat may not expose an attachment button. Attachment testing should use an AI Task surface that advertises attachment support.
 - Image attachments are limited to four files, 10 MiB per file, and 20 MiB total.
 - Real device control depends on Home Assistant entity exposure, aliases, and device reliability.

@@ -74,13 +74,15 @@ A model can appear in a list but still reject a feature for your account. Test a
 4. Check logs for a capability, authentication, quota, timeout, or transport error.
 5. Try another discovered model if the current model does not support search for your account.
 
-Search is an upstream capability and may vary by model or account. Do not repeatedly retry quota or authentication failures.
+Codex Assist 0.4.8 changes the existing search option to use the standalone Codex search endpoint. Update through HACS and restart Home Assistant if an earlier version repeatedly fails after the built-in search tool runs. You can keep your sign-in and settings. The earlier failure does not affect every account or model.
+
+Search uses an undocumented upstream endpoint and may vary by model or account. Do not repeatedly retry quota or authentication failures.
 
 ## Search answers have no source card
 
-Codex Assist only displays links from structured citation annotations returned by the backend. It discards malformed or unsafe URLs and does not guess citations from prose.
+The previously inspected stock Assist browser ignored the Sources card. Codex Assist includes source metadata in the response, but backend card data does not prove a client displays it. Custom or mobile clients need separate verification.
 
-If a search answer has no source card, check logs and try a focused current-information question. Do not treat a generated `Sources` paragraph as equivalent to a validated citation card.
+In 0.4.8, that metadata comes from retrieved top results, not necessarily sources supporting each claim. Unsafe or malformed citation URLs are discarded. A generated `Sources` paragraph is not proof that the claims were verified.
 
 ## AI Task is unavailable or fails
 

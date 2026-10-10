@@ -22,6 +22,6 @@ This example uses an Assist pipeline to answer a state question and perform a si
 
 ## Hosted-search results
 
-When hosted web search is enabled and used, validated links appear in a separate source card. The integration instructs the model to omit raw URLs and generated source sections from spoken output. The project does not publish a staged search screenshot as proof of that behavior. Current search handling is covered by tests and release acceptance checks.
+The previously inspected stock Assist browser did not render the Sources card, even when the response included validated source metadata. The integration asks the model to omit raw URLs and source sections from speech, but that is not guaranteed. Backend tests establish response data, not frontend rendering or audio behavior. There is no verified search screenshot here; custom and mobile clients need separate testing.
 
 Before sharing your own screenshots, crop or redact private URLs, account details, tokens, device codes, dashboard names, and private entities.

@@ -18,11 +18,14 @@ Home Assistant's **Assist exposed entities** list controls device access. Codex 
 
 Hosted web search is off by default. Turn it on in the Codex Assist options when you want the model to answer current-information questions.
 
+Starting with Codex Assist 0.4.8, the existing web-search option uses Codex's standalone search endpoint for Assist conversations and unstructured AI Tasks. There is no selector between search implementations. The endpoint is undocumented and can change upstream.
+
 When search is used:
 
-- the current model turn and its conversation context go to the Codex backend;
-- validated HTTP or HTTPS citations appear in a separate source card;
-- the integration instructs the model to keep raw URLs and generated source sections out of spoken output;
+- the current model turn, conversation context, model-generated search queries, and Home Assistant country setting go to the Codex backend;
+- retrieved results are available to the model across tool calls and follow-up questions;
+- the integration includes validated source metadata in the response, but the previously inspected stock Assist browser did not render that card;
+- the integration asks the model to keep raw URLs and source sections out of speech, without guaranteeing that it will;
 - unsafe or malformed citation URLs are discarded.
 
 Search remains disabled for schema-constrained AI Tasks. That prevents citation text from breaking structured output.
