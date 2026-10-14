@@ -32,6 +32,8 @@ Before signing in, enable **ChatGPT Settings → Security → Enable device code
 
 Do not paste tokens, cookies, or browser session values into Home Assistant. The integration guides you through device-code sign-in.
 
+Codex Assist supports one integration entry. If it already exists, use **Reconfigure** on that entry to sign in again or change accounts. Adding a second entry stops before device-code sign-in.
+
 ## Select Codex Assist in Assist
 
 1. Open Home Assistant Assist pipeline settings.

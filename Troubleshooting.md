@@ -50,7 +50,9 @@ Start with one exposed light before testing more complicated devices.
 
 ## Authentication stops working or model calls return 401
 
-Codex Assist refreshes tokens before model calls. Upstream authentication can still be invalidated early, so current releases retry once after a server `token_invalidated` response. If refresh still fails, Home Assistant should offer reauthentication instead of returning raw authentication data in Assist.
+Codex Assist refreshes tokens before model calls. Upstream authentication can still be invalidated early, so the integration can refresh and retry once after an authentication rejection. It does not retry that invocation after delivering text or tool output. Invalid credentials lead to reauthentication.
+
+Temporary authentication transport failures and malformed responses preserve saved credentials and cached model choices. Retry sign-in when connectivity recovers. A failed device-code exchange can require restarting sign-in with a new code. A temporary refresh failure can use the existing access token only while it remains valid and has not been rejected.
 
 1. Open Home Assistant Repairs or the Codex Assist integration page.
 2. Complete reauthentication if offered.
@@ -98,6 +100,12 @@ Attachments are supported on AI Task surfaces that advertise image input. A norm
 
 Use no more than four image files. Each file must be 10 MiB or smaller, and the combined size must not exceed 20 MiB. Confirm Home Assistant can read the files before retrying.
 
+In 0.4.9, an unreadable or oversized selected image accompanying nonblank instructions fails explicitly instead of producing an answer that silently omits it. Non-image attachments remain ignored.
+
+## A response ends before completion
+
+Codex Assist reports a failure if the backend stream ends without confirming completion. Proposed tool calls from that incomplete response are not dispatched, and incomplete generated images are not saved as successful results. Text already delivered can be incomplete. Actions from earlier completed responses cannot be rolled back. Check the result before repeating a device request.
+
 ## The response times out
 
 Codex Assist allows a long streaming read interval, but the backend, network, proxy, or Home Assistant pipeline can still fail. Check the first recorded exception in Home Assistant logs. A blank transport message should include its exception class in current releases.
@@ -107,6 +115,10 @@ Retry once only when the error looks transient. Reauthenticate for authenticatio
 ## HACS installed an older version
 
 HACS may cache available releases. Refresh HACS, confirm the release version, install the update, and restart Home Assistant.
+
+## Share diagnostics safely
+
+Starting with 0.4.9, diagnostic exports redact configured prompts in both entry data and options, alongside tokens. Stored settings are unchanged. This protection does not apply to backups or general Home Assistant logs. Review every file before sharing it.
 
 ## Where to report issues
 

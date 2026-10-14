@@ -14,6 +14,8 @@ Select Codex Assist as the conversation agent in an Assist pipeline. It can:
 
 Home Assistant's **Assist exposed entities** list controls device access. Codex Assist does not add a raw service-call bridge.
 
+Starting with 0.4.9, the backend must confirm response completion before Codex Assist reports success or dispatches proposed tool calls. Text can still stream before completion. An interrupted response cannot undo text already delivered or actions from earlier completed responses. Incomplete generated images are not saved as successful results.
+
 ## Hosted web search
 
 Hosted web search is off by default. Turn it on in the Codex Assist options when you want the model to answer current-information questions.
@@ -41,7 +43,7 @@ Codex Assist registers a native Home Assistant AI Task provider. Depending on th
 
 Attachment support belongs to AI Task surfaces that advertise it. A normal Assist chat may not show an upload button.
 
-Image attachments are limited to four files, 10 MiB per file, and 20 MiB total. Unsupported or unreadable files are not sent as normal image input.
+Image attachments are limited to four files, 10 MiB per file, and 20 MiB total. In 0.4.9, an unreadable or oversized selected image accompanying nonblank instructions fails the request before it reaches the model. Non-image attachments remain ignored. Images in discarded conversation history are not read.
 
 ## Integration options
 
