@@ -16,6 +16,16 @@ Home Assistant's **Assist exposed entities** list controls device access. Codex 
 
 Starting with 0.4.9, the backend must confirm response completion before Codex Assist reports success or dispatches proposed tool calls. Text can still stream before completion. An interrupted response cannot undo text already delivered or actions from earlier completed responses. Incomplete generated images are not saved as successful results.
 
+Starting with 0.4.10, Codex Assist can recover missing answer text from completed assistant messages when the stream can be matched safely. Silent, ambiguous, or conflicting responses fail explicitly. Failed conversation results do not include a Sources card.
+
+Codex Assist asks the model to clarify ambiguous actions or targets before execution, with one concise question as the final sentence. It discourages unnecessary closing questions after ordinary answers, completed actions, or cancellation. This conversation guidance preserves your saved prompt and does not change AI Task instructions.
+
+Home Assistant decides whether a reply continues the conversation. In tested versions, the final stripped text must end in `?`, ASCII `;` (U+003B), or fullwidth `？`. Other punctuation, including Arabic `؟`, does not trigger this native check. Codex Assist does not rewrite replies or force English. The guidance does not guarantee model compliance or physical satellite listening.
+
+Caught conversation failures use short, fixed speech. General failures say "Sorry, I couldn't complete that." Failures that start reauthentication say "Codex Assist needs attention in Home Assistant." Account or usage limits say "Codex Assist cannot process this request because of an account or usage limit." Authentication failures without reauthentication, attachment validation failures, and history-limit failures use the general response.
+
+The model also receives guidance to omit unsolicited technical diagnostics. This guidance does not filter generated replies or Home Assistant tool results. AI Task error behavior is unchanged.
+
 ## Hosted web search
 
 Hosted web search is off by default. Turn it on in the Codex Assist options when you want the model to answer current-information questions.

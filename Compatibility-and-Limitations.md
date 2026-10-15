@@ -49,6 +49,8 @@ Codex Assist is not:
 
 ## Known limitations
 
+- In 0.4.10, clarification guidance supports Home Assistant's native continuation check. Tested versions recognize final `?`, ASCII `;` (U+003B), and fullwidth `？`. Model compliance and physical ESPHome microphone reopening are not guaranteed. Other question punctuation, including Arabic `؟`, does not trigger that native check.
+- Short, fixed conversation errors cover caught integration failures. They do not filter all model-generated text, Home Assistant tool results, framework-owned errors, logs, or traces. AI Task error behavior is unchanged.
 - Model and feature availability can change upstream or vary by account.
 - Reauthentication may be needed if Codex invalidates a token.
 - Since 0.4.8, web search uses Codex's undocumented standalone endpoint. Built-in search still worked in one live control; this is not evidence that OpenAI retired it.

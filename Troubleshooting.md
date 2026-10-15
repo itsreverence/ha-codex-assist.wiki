@@ -106,9 +106,25 @@ In 0.4.9, an unreadable or oversized selected image accompanying nonblank instru
 
 Codex Assist reports a failure if the backend stream ends without confirming completion. Proposed tool calls from that incomplete response are not dispatched, and incomplete generated images are not saved as successful results. Text already delivered can be incomplete. Actions from earlier completed responses cannot be rolled back. Check the result before repeating a device request.
 
+## A completed response has no answer
+
+Update to Codex Assist 0.4.10 or newer and restart Home Assistant. The integration recovers text from completed assistant messages when it can do so safely. A response with neither nonblank answer text nor an allowed tool handoff fails explicitly. Ambiguous or conflicting text also fails. Failed conversation results omit the Sources card. Text already streamed cannot be retracted, so check device state before repeating an action.
+
+## A clarification question does not reopen the microphone
+
+Codex Assist 0.4.10 asks the model to put a needed clarification question last, with nothing after its question punctuation. Home Assistant's tested native check recognizes final `?`, ASCII `;` (U+003B), and fullwidth `？`. Other punctuation can leave continuation disabled. The integration preserves the model's language and does not override continuation flags, microphone settings, or timeouts.
+
+The scripted HA pipeline and ESPHome adapter checks use synthetic backend responses. They do not prove that a physical satellite listens again after speech. [Issue #62](https://github.com/itsreverence/ha-codex-assist/issues/62) still needs reporter confirmation after release. Follow the repository's [live clarification checks](https://github.com/itsreverence/ha-codex-assist/blob/main/docs/TESTING.md#clarification-follow-ups) before claiming physical satellite support.
+
+## Conversation errors are short but details still appear elsewhere
+
+Codex Assist 0.4.10 maps caught integration failures to fixed conversation speech and limits its conversation failure logs to stage, exception class, recovery decisions, and integration filename and line. Raw exception messages and formatted tracebacks are omitted from those logs. Reauthentication guidance appears only when the integration starts reauthentication. Account-limit speech does not promise that waiting briefly will resolve the limit.
+
+Model-generated replies, text already streamed, Home Assistant tool results, and framework-owned errors can still contain diagnostics. Explicitly requested troubleshooting remains allowed. This boundary does not redact every Home Assistant log or trace, and AI Task error behavior is unchanged. Review every diagnostic file before sharing it. See [issue #63](https://github.com/itsreverence/ha-codex-assist/issues/63) for the narrower integration error boundary.
+
 ## The response times out
 
-Codex Assist allows a long streaming read interval, but the backend, network, proxy, or Home Assistant pipeline can still fail. Check the first recorded exception in Home Assistant logs. A blank transport message should include its exception class in current releases.
+Codex Assist allows a long streaming read interval, but the backend, network, proxy, or Home Assistant pipeline can still fail. In 0.4.10, caught conversation failures log the stage, exception class, recovery decisions, and integration filename and line without raw exception details. Review those diagnostics before sharing them.
 
 Retry once only when the error looks transient. Reauthenticate for authentication failures and stop retrying quota or unsupported-feature errors.
 
