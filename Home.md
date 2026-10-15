@@ -4,13 +4,18 @@ Codex Assist lets Home Assistant Assist and AI Task use OpenAI Codex / ChatGPT t
 
 ## Start here
 
-- [Installation](Installation) explains HACS installation, device-code sign-in, and Assist setup.
-- [Features and Options](Features-and-Options) covers Assist, hosted web search, AI Task, image generation, and every integration option.
-- [Choosing a Model](Choosing-a-Model) explains model discovery, fallback slugs, and custom values.
-- [Safe Entity Exposure](Safe-Entity-Exposure) helps you decide what Assist may see or control.
-- [Troubleshooting](Troubleshooting) covers setup, authentication, web search, AI Task, and control failures.
+Read these in order for a first setup.
+
+1. [Installation](Installation) takes you through HACS, device-code sign-in, your Assist pipeline, and a first safe request.
+2. [Safe Entity Exposure](Safe-Entity-Exposure) shows how to expose one entity, what leaves Home Assistant, and what to keep unexposed.
+3. [Features and Options](Features-and-Options) covers Assist, hosted web search, AI Task with a data-task example, image generation, and every integration option.
+4. [Choosing a Model](Choosing-a-Model) explains how the model list is found, what shows when discovery fails, and what to do when a saved model stops working.
+
+## When something goes wrong
+
+- [Troubleshooting](Troubleshooting) covers sign-in, Assist setup, control, search, AI Task, and older upgrade problems.
 - [Compatibility and Limitations](Compatibility-and-Limitations) lists current support boundaries and upstream Codex caveats.
-- [Screenshots and UI Tour](Screenshots-and-UI-Tour) shows the current options flow and a safe exposed-light example.
+- [Screenshots and UI Tour](Screenshots-and-UI-Tour) has two example screenshots, one of them from an older version.
 
 ## Support
 
@@ -20,7 +25,7 @@ Codex Assist lets Home Assistant Assist and AI Task use OpenAI Codex / ChatGPT t
 
 ## Canonical project docs
 
-These documents stay in the repository because they are versioned with code and reviewed in pull requests:
+These documents stay in the repository because they are versioned with the code and reviewed in pull requests.
 
 - [README](https://github.com/itsreverence/ha-codex-assist#readme) gives the short install and feature overview.
 - [Security Policy](https://github.com/itsreverence/ha-codex-assist/blob/main/SECURITY.md) defines the security and data boundaries.
@@ -29,4 +34,4 @@ These documents stay in the repository because they are versioned with code and 
 - [Testing](https://github.com/itsreverence/ha-codex-assist/blob/main/docs/TESTING.md) covers local and Home Assistant verification.
 - [Releasing](https://github.com/itsreverence/ha-codex-assist/blob/main/docs/RELEASING.md) is the maintainer release checklist.
 
-Use this wiki as the user manual. Use repository docs as the canonical source for code-tied behavior.
+Use this wiki as the user manual. Use the repository docs as the source for behavior tied to the code.

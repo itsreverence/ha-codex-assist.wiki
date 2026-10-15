@@ -1,59 +1,74 @@
 # Installation
 
-This page is the full install walkthrough. For the shortest version, use the repository [README](https://github.com/itsreverence/ha-codex-assist#quick-install).
+This page takes you from nothing to a first working request. For the shortest version, see the repository [README](https://github.com/itsreverence/ha-codex-assist#quick-start).
 
 ## Requirements
 
 - Home Assistant `2026.6.0` or newer.
-- HACS installed.
+- [HACS](https://www.hacs.xyz/docs/use/download/download/) installed.
 - A ChatGPT account or plan with Codex access.
-- A basic understanding of Home Assistant Assist exposed entities.
+- Assist set up in Home Assistant. Codex Assist is a conversation agent, so you need an assistant to attach it to.
 
 ## Install through HACS
 
-Codex Assist is included in HACS by default. You do not need to add its GitHub repository as a custom repository.
+Codex Assist is in the HACS default catalog. You do not add its GitHub repository as a custom repository.
 
-1. Open **HACS → Integrations** in Home Assistant.
-2. Search for **Codex Assist**.
-3. Open the result and select **Download**.
-4. Restart Home Assistant.
+1. In the Home Assistant sidebar, open **HACS**.
+2. Search for **Codex Assist**. To narrow the results, select **Filters** and set **Type** to integration.
+3. Open **Codex Assist** and select **Download** in the bottom-right corner.
+4. Restart Home Assistant. HACS shows a pending-restart status until you do.
 
-If Codex Assist does not appear immediately after a release or HACS catalog change, refresh HACS data and try again later.
+If Codex Assist does not appear after a new release or a catalog change, try again later. See [Using the HACS dashboard](https://www.hacs.xyz/docs/use/repositories/dashboard/) for the HACS screens.
 
-## Add the integration
+## Sign in
 
-1. Go to **Settings → Devices & services**.
-2. Select **Add integration**.
-3. Search for **Codex Assist**.
-4. Follow the device-code sign-in flow.
-5. Sign in with the ChatGPT or Codex account you want Home Assistant to use.
+Codex Assist signs in with a device code. Home Assistant shows a code, you approve it in a browser, and Home Assistant finishes the sign-in. The browser can be on any device. It does not have to be the machine that runs Home Assistant.
 
-Before signing in, enable **ChatGPT Settings → Security → Enable device code authorization for Codex** if that option is available on your account.
+If sign-in does not start or the code page reports an error, device-code login may be turned off. OpenAI's [authentication guide](https://learn.chatgpt.com/docs/auth) says a personal account enables device-code login in its ChatGPT security settings, and that a workspace admin controls it through workspace permissions. Check there first.
 
-Do not paste tokens, cookies, or browser session values into Home Assistant. The integration guides you through device-code sign-in.
+1. Go to **Settings → Devices & services → Add integration**.
+2. Search for **Codex Assist** and select it.
+3. Select **Submit**. Home Assistant shows a web address and a short code.
+4. On any device, open that address, sign in with the ChatGPT account you want Home Assistant to use, and enter the code.
+5. Return to Home Assistant and select **Submit**.
+6. If Home Assistant says the code has not been approved yet, wait a few seconds and select **Submit** again.
+7. Choose a chat model from the list. New setups preselect the first model in your account's own priority order. Select **Submit**.
 
-Codex Assist supports one integration entry. If it already exists, use **Reconfigure** on that entry to sign in again or change accounts. Adding a second entry stops before device-code sign-in.
+**Codex Assist** now appears under **Settings → Devices & services**.
 
-## Select Codex Assist in Assist
+Home Assistant stores the sign-in. Do not paste tokens, cookies, or browser session values into Home Assistant, and do not copy them from Codex CLI, an editor, or any other tool.
 
-1. Open Home Assistant Assist pipeline settings.
-2. Choose **Codex Assist** as the conversation agent for the pipeline you want to test.
-3. Start with a harmless prompt:
+Codex Assist supports one entry. If one already exists, open **Settings > Devices & services > Codex Assist**, then select **Reconfigure** from the existing integration entry's three-dot menu to sign in again or change accounts. Use the integration entry menu, not an entity's settings menu. Adding a second entry stops before sign-in. If a step fails, see [Troubleshooting](Troubleshooting#sign-in-problems).
+
+## Choose Codex Assist in your pipeline
+
+1. Go to **Settings → Voice assistants**.
+2. Open an existing assistant, or select **Add assistant**.
+3. Set **Conversation agent** to **Codex Assist**.
+
+The integration does not change any pipeline by itself.
+
+## Try a safe first request
+
+1. Expose one harmless entity to Assist. A single light or a read-only sensor is a good choice. [Safe Entity Exposure](Safe-Entity-Exposure) has the steps and a list of what to leave unexposed.
+2. Ask Assist about that entity by its own name. For a light named Desk lamp, ask:
 
    ```text
-   What devices are exposed to you?
+   Is the desk lamp on?
    ```
 
-4. If you want to test control, use one low-impact exposed light first.
+3. When that works, ask Assist to turn the light on or off, then confirm the change in the normal Home Assistant UI.
+
+If the reply is an error or the entity cannot be found, see [Troubleshooting](Troubleshooting).
 
 ## Review the options
 
-After device-code sign-in, choose a chat model from your account’s discovered list. New setups preselect the first model in the account’s priority order.
+Open **Settings → Devices & services → Codex Assist → Configure** to choose the model, prompt, reasoning controls, hosted web search, and image-generation defaults. [Features and Options](Features-and-Options) explains each setting.
 
-Open **Settings → Devices & services → Codex Assist → Configure** to choose the model, prompt, reasoning controls, hosted web search, and image-generation defaults.
-
-Hosted web search is off by default. Leave it off until ordinary Assist requests work. See [Features and Options](Features-and-Options) for what each setting does.
+Hosted web search is off by default. Leave it off until ordinary Assist requests work.
 
 ## After updates
 
-HACS integrations usually need a Home Assistant restart after installation or update. If `conversation.codex_assist` does not appear after an update, restart first, then check logs.
+HACS integrations need a Home Assistant restart after an install or an update. If `conversation.codex_assist` does not appear after an update, restart first, then check the logs.
+
+Next: [Safe Entity Exposure](Safe-Entity-Exposure).

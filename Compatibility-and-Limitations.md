@@ -1,7 +1,5 @@
 # Compatibility and Limitations
 
-> Sources card removal is merged into `main` for the next release. Version 0.4.10 still includes the backend card metadata. The previously inspected stock Assist browser does not display it.
-
 Codex Assist is experimental pre-1.0 software.
 
 ## Current support target
@@ -12,25 +10,8 @@ Codex Assist is experimental pre-1.0 software.
 - Native Home Assistant Assist conversation-agent registration.
 - Native Home Assistant AI Task registration.
 - Home Assistant Assist LLM API tool calls for exposed-entity control.
-- Optional web search without a separate Sources card.
+- Optional hosted web search.
 - Structured AI Task output, supported image attachments, and image generation.
-
-## Home Assistant 2026.10
-
-Use Codex Assist `0.4.7` or newer with Home Assistant 2026.10. Earlier versions
-fail to load the conversation agent and AI Task entity because Home Assistant
-removed its old schema-converter helpers. Home Assistant 2026.6.0 remains the
-minimum supported version.
-
-Codex Assist `0.4.8` also uses Home Assistant's current `ToolResult.data` API instead of relying on the deprecated chat-log property. Older supported versions keep their compatibility path.
-
-## Home Assistant 2026.9
-
-Use Codex Assist `0.4.4` or newer with Home Assistant 2026.9. This release
-matches schema conversion to the running Home Assistant version for both Assist
-tools and structured AI Tasks. Home Assistant 2026.6.0 remains the minimum.
-Automated compatibility checks cover 2026.6.0, 2026.8.3, 2026.9.0, and 2026.10.0,
-including older versions with both schema libraries installed.
 
 ## Important caveat
 
@@ -51,16 +32,26 @@ Codex Assist is not:
 
 ## Known limitations
 
-- In 0.4.10, clarification guidance supports Home Assistant's native continuation check. Tested versions recognize final `?`, ASCII `;` (U+003B), and fullwidth `？`. Model compliance and physical ESPHome microphone reopening are not guaranteed. Other question punctuation, including Arabic `؟`, does not trigger that native check.
-- Short, fixed conversation errors cover caught integration failures. They do not filter all model-generated text, Home Assistant tool results, framework-owned errors, logs, or traces. AI Task error behavior is unchanged.
-- Model and feature availability can change upstream or vary by account.
-- Reauthentication may be needed if Codex invalidates a token.
-- Since 0.4.8, web search uses Codex's undocumented standalone endpoint. Built-in search still worked in one live control; this is not evidence that OpenAI retired it.
-- Conversation responses have no separate Sources card. Custom API consumers no longer receive Sources metadata in `response.card`. The previously inspected stock Assist browser did not render it. Search evidence and raw provider annotations remain in private native replay state.
-- A normal Assist chat may not expose an attachment button. Attachment testing should use an AI Task surface that advertises attachment support.
-- Image attachments are limited to four files, 10 MiB per file, and 20 MiB total.
+- Model and feature availability can change upstream and can vary by account.
+- You may need to sign in again if OpenAI invalidates a token.
+- Hosted web search uses Codex's undocumented standalone search endpoint. A built-in search tool still worked in one live check, which is not evidence that OpenAI retired it.
+- Search answers have no source list you can rely on. Search results stay in memory so follow-up questions work.
+- In the tested Home Assistant versions, clarification follow-up requires that the reply ends in `?`, `;`, or `？`, and still depends on model and satellite behavior. See [Features and Options](Features-and-Options#behavior-notes).
+- Short, fixed error replies cover caught Assist conversation failures. AI Task errors and logs can contain additional details. They do not filter model-generated text, Home Assistant tool results, errors raised by Home Assistant itself, logs, or traces.
+- A normal Assist chat may not show an attachment button. Test attachments on an AI Task action or surface that accepts them.
+- Image attachments are limited to four files, 10 MiB per file, and 20 MiB in total.
 - Real device control depends on Home Assistant entity exposure, aliases, and device reliability.
+
+## Home Assistant 2026.10
+
+Use Codex Assist `0.4.7` or newer with Home Assistant 2026.10. Earlier versions fail to load the conversation agent and AI Task entity because Home Assistant removed its old schema-converter helpers. Home Assistant 2026.6.0 remains the minimum supported version.
+
+Codex Assist `0.4.8` also uses Home Assistant's current `ToolResult.data` API instead of the deprecated chat-log property. Older supported versions keep their compatibility path. If you are upgrading and setup fails, see [Troubleshooting](Troubleshooting#older-upgrade-problems).
+
+## Home Assistant 2026.9
+
+Use Codex Assist `0.4.4` or newer with Home Assistant 2026.9. That release matches schema conversion to the running Home Assistant version for both Assist tools and structured AI Tasks. Automated checks cover 2026.6.0, 2026.8.3, 2026.9.0, and 2026.10.0, including older versions with both schema libraries installed.
 
 ## Release maturity
 
-Start with harmless devices and read-only questions. Prove ordinary Assist behavior before enabling hosted search or using Codex Assist in household automations.
+Start with harmless devices and read-only questions. Confirm that ordinary Assist behavior works before you enable hosted search or use Codex Assist in household automations.

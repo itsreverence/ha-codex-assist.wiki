@@ -1,145 +1,142 @@
 # Troubleshooting
 
-> Sources card removal is merged into `main` for the next release. Version 0.4.10 still includes the backend card metadata. The previously inspected stock Assist browser does not display it.
+Work down from the top. The common first-run problems come first and the older upgrade problems come last.
 
-## Setup fails after updating to Home Assistant 2026.10
+## Sign-in problems
 
-Codex Assist versions before `0.4.7` fail to load the conversation agent and
-AI Task entity on Home Assistant 2026.10. Logs may mention that
-`homeassistant.helpers.llm` has no attribute `to_openapi` or `convert`.
+These messages appear in the Home Assistant sign-in dialog. Sign-in has two **Submit** steps, one to request a code and one after you approve it in a browser. See [Installation](Installation#sign-in).
 
-Update to Codex Assist `0.4.7` or newer through HACS and restart Home Assistant.
-You can keep your existing sign-in and settings. See
-[issue #46](https://github.com/itsreverence/ha-codex-assist/issues/46).
+| Message | What to do |
+| --- | --- |
+| That code has not been approved yet. | Finish signing in on the browser page and enter the code. Wait a few seconds, then select **Submit** again. |
+| Codex sign-in failed. Restart setup and try again. | Sign-in could not finish with that code. Close the dialog and start again to get a new code. |
+| Could not request a Codex device code. Check network access from Home Assistant and try again. | Home Assistant could not reach the sign-in service. Check its network access and try again later. If it keeps failing, confirm that device-code login is allowed for your account in OpenAI's [authentication guide](https://learn.chatgpt.com/docs/auth). |
+| Your account returned no visible models. | Try again later, or restart setup with another account. |
+| Choose a model from the displayed list. | Pick one of the models in the dropdown. The list does not accept typed names. |
+| Codex Assist is already configured. | Codex Assist supports one entry. Select **Reconfigure** on the existing entry to sign in again or change accounts. |
 
-## Setup or tool handling fails after updating to Home Assistant 2026.9
-
-Codex Assist 0.4.3 can fail with `No module named 'voluptuous_openapi'`, followed
-by `Platform codex_assist.ai_task not found`. Installing the old library alone
-can leave Assist failing with `'_Unsupported' object is not iterable`.
-
-Update to Codex Assist `0.4.4` or newer through HACS and restart Home Assistant
-Core. You can keep the existing integration, sign-in, and settings. If you
-manually edited the manifest as a workaround, redownload the integration to
-restore the release files before restarting.
-
-Home Assistant 2026.9 changed its schema converter. The fix uses the converter
-paired with Home Assistant's serializer for both Assist tools and structured
-AI Tasks. It does not require downgrading Home Assistant or manually installing
-Python packages. See [issue #33](https://github.com/itsreverence/ha-codex-assist/issues/33).
+If sign-in fails because of a connection problem or an invalid response, retry after the service recovers. If a code cannot be exchanged, restart sign-in to get a new one.
 
 ## `conversation.codex_assist` does not appear
 
 1. Restart Home Assistant after installing or updating.
-2. Confirm **Codex Assist** appears under **Settings → Devices & services**.
+2. Confirm that **Codex Assist** appears under **Settings → Devices & services**.
 3. Reload the config entry if the integration exists but the conversation entity is missing.
-4. Check Home Assistant logs for `codex_assist` setup errors.
+4. Check the Home Assistant logs for `codex_assist` setup errors.
 
 ## Codex Assist appears but Assist does not use it
 
-Confirm the selected Assist pipeline uses Codex Assist as its conversation agent. Installing the integration does not automatically change every pipeline.
+Confirm that the Assist pipeline you are testing uses Codex Assist as its conversation agent. Installing the integration does not change any pipeline. See [Installation](Installation#choose-codex-assist-in-your-pipeline).
 
 ## The agent answers but cannot control devices
 
-This is usually an Assist exposure or naming issue. Check that:
+This is usually an exposure or naming problem. Check that:
 
-- the target entity is exposed to Assist;
+- the target entity is exposed to Assist, as described in [Safe Entity Exposure](Safe-Entity-Exposure);
 - the entity is available in Home Assistant;
-- the device works when controlled manually;
+- the device works when you control it by hand;
 - the request uses a clear name or alias.
 
-Start with one exposed light before testing more complicated devices.
+Start with one exposed light before you test more complicated devices.
 
 ## Authentication stops working or model calls return 401
 
-Codex Assist refreshes tokens before model calls. Upstream authentication can still be invalidated early, so the integration can refresh and retry once after an authentication rejection. It does not retry that invocation after delivering text or tool output. Invalid credentials lead to reauthentication.
+Codex Assist refreshes tokens before model calls. OpenAI can still invalidate authentication early, so the integration refreshes and retries once after an authentication rejection. It does not retry after it has delivered text or tool output. Rejected credentials lead to reauthentication.
 
-Temporary authentication transport failures and malformed responses preserve saved credentials and cached model choices. Retry sign-in when connectivity recovers. A failed device-code exchange can require restarting sign-in with a new code. A temporary refresh failure can use the existing access token only while it remains valid and has not been rejected.
+Temporary connection failures and malformed responses keep your saved credentials and cached model choices. A temporary refresh failure does not ask you to sign in again. Assist and AI Task can keep using the current token while it is still valid. If it has expired, try your request again after the service recovers.
 
 1. Open Home Assistant Repairs or the Codex Assist integration page.
-2. Complete reauthentication if offered.
+2. Complete reauthentication if Home Assistant offers it. If it does not, select **Reconfigure** on the Codex Assist entry.
 3. Retry a simple prompt.
-4. Restart Home Assistant if the entity remains stuck after reauthentication.
-5. Check logs for `codex_assist` errors.
+4. Restart Home Assistant if the entity stays stuck after reauthentication.
+5. Check the logs for `codex_assist` errors.
 
 Do not fix authentication by copying tokens or cookies from Codex CLI, an editor, or a browser session.
 
 ## A model is missing or stopped working
 
-Open Codex Assist options to refresh the account’s model list and choose a replacement. If refresh fails, the form uses the last successful list from this session, or explicitly unverified fallback suggestions when no cache exists. A saved model missing from the list is labeled and kept until you replace it; the picker does not accept arbitrary new model IDs. See [Choosing a Model](Choosing-a-Model).
+Open the Codex Assist options to refresh your account's model list, then choose a replacement. If the refresh fails, the form shows the last successful list from this session, or fallback suggestions marked as unverified when there is no cache. A saved model that is no longer listed is labeled and kept until you replace it. The picker does not accept typed model names. See [Choosing a Model](Choosing-a-Model).
 
-A model can appear in a list but still reject a feature for your account. Test a basic text prompt before testing hosted search or image generation.
+A model can appear in the list and still reject a feature for your account. Test a basic text prompt before you test hosted search or image generation.
 
 ## Hosted web search fails
 
-1. Confirm **Enable hosted web search** is turned on in Codex Assist options.
-2. Test an ordinary prompt with the same model. If that also fails, fix the model or authentication issue first.
-3. Ask a clearly current question that requires search.
-4. Check logs for a capability, authentication, quota, timeout, or transport error.
-5. Try another discovered model if the current model does not support search for your account.
+1. Confirm that **Enable hosted web search** is on in the Codex Assist options.
+2. Test an ordinary prompt with the same model. If that also fails, fix the model or authentication problem first.
+3. Ask a question that clearly needs current information.
+4. Check the logs for a capability, authentication, quota, timeout, or connection error.
+5. Try another model from your list if the current one does not support search for your account.
 
-Codex Assist 0.4.8 changes the existing search option to use the standalone Codex search endpoint. Update through HACS and restart Home Assistant if an earlier version repeatedly fails after the built-in search tool runs. You can keep your sign-in and settings. The earlier failure does not affect every account or model.
+Search uses an undocumented upstream endpoint and may vary by model or account. Do not keep retrying quota or authentication failures. If you see repeated failures after the built-in search tool runs, update through HACS to 0.4.8 or newer and restart Home Assistant. You can keep your sign-in and settings.
 
-Search uses an undocumented upstream endpoint and may vary by model or account. Do not repeatedly retry quota or authentication failures.
+## Search answers show no list of sources
 
-## Search answers have no source card
-
-Codex Assist no longer attaches a separate Sources card. Custom API consumers no longer receive Sources metadata in `response.card`. The previously inspected stock Assist browser did not render it. Search evidence remains available to the model through tool handoffs and follow-up questions.
-
-The integration asks the model to omit raw URLs, markdown links, and source blocks from speech and use human-readable source names only. This is prompt guidance, not an output filter. A generated `Sources` paragraph is not proof that claims were verified.
+Do not expect a separate source list in the reply. The integration asks the model to leave raw URLs, markdown links, and source blocks out of speech and to name sources in plain words. That is guidance, not an output filter, and a "Sources" paragraph in a reply does not show that the claims were checked. Search results stay available to the model for follow-up questions.
 
 ## AI Task is unavailable or fails
 
-1. Confirm the Codex Assist AI Task entity is enabled and available.
-2. Test a plain text-generation task before structured data or image generation.
-3. If a structured task fails, simplify the schema and check logs for validation details.
-4. If image generation fails, verify that the selected model and account support it, then review the configured image quality and size.
+1. Confirm that the Codex Assist AI Task entity is enabled and available.
+2. Test a plain text task before you try structured data or image generation. [Features and Options](Features-and-Options#run-a-data-task) has a working example.
+3. If a structured task fails, simplify the schema and check the logs for validation details.
+4. If image generation fails, confirm that the selected model and your account support it, then review the image quality and size options.
 5. Reauthenticate if both Assist and AI Task fail with authentication errors.
 
 ## Image attachments are rejected
 
-Attachments are supported on AI Task surfaces that advertise image input. A normal Assist chat may not show an upload button.
+Attachments work on AI Task actions and surfaces that accept images. A normal Assist chat may not show an upload button.
 
-Use no more than four image files. Each file must be 10 MiB or smaller, and the combined size must not exceed 20 MiB. Confirm Home Assistant can read the files before retrying.
+Use at most four image files. Each file must be 10 MiB or smaller, and the total must not exceed 20 MiB. Confirm that Home Assistant can read the files before you retry.
 
-In 0.4.9, an unreadable or oversized selected image accompanying nonblank instructions fails explicitly instead of producing an answer that silently omits it. Non-image attachments remain ignored.
+Since 0.4.9, an unreadable or oversized image sent with nonblank instructions fails the request instead of producing an answer that silently leaves it out. Non-image attachments are ignored.
 
 ## A response ends before completion
 
-Codex Assist reports a failure if the backend stream ends without confirming completion. Proposed tool calls from that incomplete response are not dispatched, and incomplete generated images are not saved as successful results. Text already delivered can be incomplete. Actions from earlier completed responses cannot be rolled back. Check the result before repeating a device request.
+Codex Assist reports a failure if the backend stream ends without confirming completion. Tool calls proposed in that response are not run, and incomplete generated images are not saved. Text you already saw or heard can be incomplete. Actions from earlier completed responses cannot be rolled back, so check the device before you repeat a request.
 
 ## A completed response has no answer
 
-Update to Codex Assist 0.4.10 or newer and restart Home Assistant. The integration recovers text from completed assistant messages when it can do so safely. A response with neither nonblank answer text nor an allowed tool handoff fails explicitly. Ambiguous or conflicting text also fails. Failed conversation results omit the Sources card. Text already streamed cannot be retracted, so check device state before repeating an action.
+Update to Codex Assist 0.4.10 or newer and restart Home Assistant. The integration recovers text from completed assistant messages when it can do so safely. A response with neither nonblank answer text nor an allowed tool call fails explicitly, and so does ambiguous or conflicting text. Text already streamed cannot be taken back, so check device state before you repeat an action.
 
 ## A clarification question does not reopen the microphone
 
-Codex Assist 0.4.10 asks the model to put a needed clarification question last, with nothing after its question punctuation. Home Assistant's tested native check recognizes final `?`, ASCII `;` (U+003B), and fullwidth `？`. Other punctuation can leave continuation disabled. The integration preserves the model's language and does not override continuation flags, microphone settings, or timeouts.
+Codex Assist asks the model to put a needed clarifying question last. Home Assistant's native check in the tested versions recognizes a final `?`, ASCII `;` (U+003B), or fullwidth `？`. Other punctuation, such as Arabic `؟`, can leave continuation off. The integration keeps the model's language and does not change continuation flags, microphone settings, or timeouts.
 
-The scripted HA pipeline and ESPHome adapter checks use synthetic backend responses. They do not prove that a physical satellite listens again after speech. [Issue #62](https://github.com/itsreverence/ha-codex-assist/issues/62) still needs reporter confirmation after release. Follow the repository's [live clarification checks](https://github.com/itsreverence/ha-codex-assist/blob/main/docs/TESTING.md#clarification-follow-ups) before claiming physical satellite support.
+The scripted pipeline and ESPHome adapter checks use synthetic backend responses, so they do not prove that a physical satellite listens again. [Issue #62](https://github.com/itsreverence/ha-codex-assist/issues/62) still needs confirmation from the reporter after release. For maintainers, the [live clarification checks](https://github.com/itsreverence/ha-codex-assist/blob/main/docs/TESTING.md#clarification-follow-ups) describe how to test a satellite.
 
-## Conversation errors are short but details still appear elsewhere
+## Error replies are short but details appear elsewhere
 
-Codex Assist 0.4.10 maps caught integration failures to fixed conversation speech and limits its conversation failure logs to stage, exception class, recovery decisions, and integration filename and line. Raw exception messages and formatted tracebacks are omitted from those logs. Reauthentication guidance appears only when the integration starts reauthentication. Account-limit speech does not promise that waiting briefly will resolve the limit.
-
-Model-generated replies, text already streamed, Home Assistant tool results, and framework-owned errors can still contain diagnostics. Explicitly requested troubleshooting remains allowed. This boundary does not redact every Home Assistant log or trace, and AI Task error behavior is unchanged. Review every diagnostic file before sharing it. See [issue #63](https://github.com/itsreverence/ha-codex-assist/issues/63) for the narrower integration error boundary.
+Caught Assist conversation failures produce a fixed short reply, and their failure logs record only the failure stage, the exception class, the retry or reauthentication decision, and the integration filename and line. Model-generated replies, text already streamed, Home Assistant tool results, and errors raised by Home Assistant itself can still contain details. A request for troubleshooting is still allowed. AI Task errors and logs are unchanged and can contain additional details. Review every diagnostic file before you share it. See [issue #63](https://github.com/itsreverence/ha-codex-assist/issues/63).
 
 ## The response times out
 
-Codex Assist allows a long streaming read interval, but the backend, network, proxy, or Home Assistant pipeline can still fail. In 0.4.10, caught conversation failures log the stage, exception class, recovery decisions, and integration filename and line without raw exception details. Review those diagnostics before sharing them.
-
-Retry once only when the error looks transient. Reauthenticate for authentication failures and stop retrying quota or unsupported-feature errors.
+Codex Assist allows a long streaming read, but the backend, network, proxy, or Home Assistant pipeline can still fail. Retry once only if the error looks temporary. Reauthenticate for authentication failures, and stop retrying quota or unsupported-feature errors.
 
 ## HACS installed an older version
 
-HACS may cache available releases. Refresh HACS, confirm the release version, install the update, and restart Home Assistant.
+For an installed repository, open HACS, find Codex Assist, and select its three-dot menu, then **Update information**. Confirm the release version, download the update, and restart Home Assistant. Updating information alone does not install the new version.
 
 ## Share diagnostics safely
 
-Starting with 0.4.9, diagnostic exports redact configured prompts in both entry data and options, alongside tokens. Stored settings are unchanged. This protection does not apply to backups or general Home Assistant logs. Review every file before sharing it.
+Diagnostic exports redact tokens and configured prompts in both entry data and options. Other settings, such as the model and the hosted-search setting, stay visible, and your stored settings are unchanged. The redaction does not cover backups or general Home Assistant logs. Review every file before you share it.
 
 ## Where to report issues
 
-Open a GitHub issue for normal bugs. Include the Home Assistant version, Codex Assist version, selected model, the failing feature, and redacted logs.
+Open a GitHub issue for normal bugs. Include the Home Assistant version, the Codex Assist version, the selected model, the failing feature, and redacted logs.
 
-Do not post tokens, cookies, device codes, private URLs, config entries, or unredacted screenshots. For sensitive reports, follow the repository [Security Policy](https://github.com/itsreverence/ha-codex-assist/blob/main/SECURITY.md).
+Do not post tokens, cookies, device codes, private URLs, config entries, or unredacted screenshots. For sensitive reports, follow the [security policy](https://github.com/itsreverence/ha-codex-assist/blob/main/SECURITY.md).
+
+## Older upgrade problems
+
+### Setup fails after updating to Home Assistant 2026.10
+
+Codex Assist versions before `0.4.7` fail to load the conversation agent and AI Task entity on Home Assistant 2026.10. The logs may mention that `homeassistant.helpers.llm` has no attribute `to_openapi` or `convert`.
+
+Update to Codex Assist `0.4.7` or newer through HACS and restart Home Assistant. You can keep your existing sign-in and settings. See [issue #46](https://github.com/itsreverence/ha-codex-assist/issues/46).
+
+### Setup or tool handling fails after updating to Home Assistant 2026.9
+
+Codex Assist 0.4.3 can fail with `No module named 'voluptuous_openapi'`, followed by `Platform codex_assist.ai_task not found`. Installing the old library alone can leave Assist failing with `'_Unsupported' object is not iterable`.
+
+Update to Codex Assist `0.4.4` or newer through HACS and restart Home Assistant Core. You can keep the existing integration, sign-in, and settings. If you edited the manifest by hand as a workaround, download the integration again to restore the release files before you restart.
+
+Home Assistant 2026.9 changed its schema converter. The fix uses the converter that pairs with Home Assistant's serializer for both Assist tools and structured AI Tasks. It does not require downgrading Home Assistant or installing Python packages by hand. See [issue #33](https://github.com/itsreverence/ha-codex-assist/issues/33).
