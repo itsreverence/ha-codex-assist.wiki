@@ -1,5 +1,7 @@
 # Features and Options
 
+> Sources card removal is merged into `main` for the next release. Version 0.4.10 still includes the backend card metadata. The previously inspected stock Assist browser does not display it.
+
 Codex Assist has two Home Assistant surfaces: an Assist conversation agent and an AI Task provider. They share one authenticated runtime, but they return different Home Assistant result types.
 
 ## Assist conversations
@@ -36,11 +38,10 @@ When search is used:
 
 - the current model turn, conversation context, model-generated search queries, and Home Assistant country setting go to the Codex backend;
 - retrieved results are available to the model across tool calls and follow-up questions;
-- the integration includes validated source metadata in the response, but the previously inspected stock Assist browser did not render that card;
-- the integration asks the model to keep raw URLs and source sections out of speech, without guaranteeing that it will;
-- unsafe or malformed citation URLs are discarded.
+- conversation responses have no separate Sources card; custom API consumers no longer receive Sources metadata in `response.card`, which the previously inspected stock Assist browser did not render;
+- the integration asks the model to keep raw URLs, markdown links, and source sections out of speech and use human-readable source names only, without guaranteeing compliance.
 
-Search remains disabled for schema-constrained AI Tasks. That prevents citation text from breaking structured output.
+Search remains disabled for schema-constrained AI Tasks to preserve structured output.
 
 ## AI Task
 

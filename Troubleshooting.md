@@ -1,5 +1,7 @@
 # Troubleshooting
 
+> Sources card removal is merged into `main` for the next release. Version 0.4.10 still includes the backend card metadata. The previously inspected stock Assist browser does not display it.
+
 ## Setup fails after updating to Home Assistant 2026.10
 
 Codex Assist versions before `0.4.7` fail to load the conversation agent and
@@ -82,9 +84,9 @@ Search uses an undocumented upstream endpoint and may vary by model or account. 
 
 ## Search answers have no source card
 
-The previously inspected stock Assist browser ignored the Sources card. Codex Assist includes source metadata in the response, but backend card data does not prove a client displays it. Custom or mobile clients need separate verification.
+Codex Assist no longer attaches a separate Sources card. Custom API consumers no longer receive Sources metadata in `response.card`. The previously inspected stock Assist browser did not render it. Search evidence remains available to the model through tool handoffs and follow-up questions.
 
-In 0.4.8, that metadata comes from retrieved top results, not necessarily sources supporting each claim. Unsafe or malformed citation URLs are discarded. A generated `Sources` paragraph is not proof that the claims were verified.
+The integration asks the model to omit raw URLs, markdown links, and source blocks from speech and use human-readable source names only. This is prompt guidance, not an output filter. A generated `Sources` paragraph is not proof that claims were verified.
 
 ## AI Task is unavailable or fails
 

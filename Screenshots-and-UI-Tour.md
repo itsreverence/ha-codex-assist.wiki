@@ -1,5 +1,7 @@
 # Screenshots and UI Tour
 
+> Sources card removal is merged into `main` for the next release. Version 0.4.10 still includes the backend card metadata. The previously inspected stock Assist browser does not display it.
+
 Codex Assist uses Home Assistant's normal integration, Assist, and AI Task surfaces. Device safety stays in Home Assistant's Assist exposed-entity settings rather than a separate Codex Assist safety mode.
 
 ## Settings overview
@@ -22,6 +24,6 @@ This example uses an Assist pipeline to answer a state question and perform a si
 
 ## Hosted-search results
 
-The previously inspected stock Assist browser did not render the Sources card, even when the response included validated source metadata. The integration asks the model to omit raw URLs and source sections from speech, but that is not guaranteed. Backend tests establish response data, not frontend rendering or audio behavior. There is no verified search screenshot here; custom and mobile clients need separate testing.
+Codex Assist does not attach a separate Sources card. Custom API consumers no longer receive Sources metadata in `response.card`. The previously inspected stock Assist browser did not render it. The integration asks the model to omit raw URLs, markdown links, and source blocks from speech and use human-readable source names only, without guaranteeing compliance. Backend tests establish response data, not frontend rendering or audio behavior. There is no verified search screenshot here; custom and mobile clients need separate testing.
 
 Before sharing your own screenshots, crop or redact private URLs, account details, tokens, device codes, dashboard names, and private entities.

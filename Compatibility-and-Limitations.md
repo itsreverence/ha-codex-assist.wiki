@@ -1,5 +1,7 @@
 # Compatibility and Limitations
 
+> Sources card removal is merged into `main` for the next release. Version 0.4.10 still includes the backend card metadata. The previously inspected stock Assist browser does not display it.
+
 Codex Assist is experimental pre-1.0 software.
 
 ## Current support target
@@ -10,7 +12,7 @@ Codex Assist is experimental pre-1.0 software.
 - Native Home Assistant Assist conversation-agent registration.
 - Native Home Assistant AI Task registration.
 - Home Assistant Assist LLM API tool calls for exposed-entity control.
-- Optional web search with validated source metadata; client rendering is separate.
+- Optional web search without a separate Sources card.
 - Structured AI Task output, supported image attachments, and image generation.
 
 ## Home Assistant 2026.10
@@ -54,7 +56,7 @@ Codex Assist is not:
 - Model and feature availability can change upstream or vary by account.
 - Reauthentication may be needed if Codex invalidates a token.
 - Since 0.4.8, web search uses Codex's undocumented standalone endpoint. Built-in search still worked in one live control; this is not evidence that OpenAI retired it.
-- Source metadata lists retrieved results, not necessarily claim-linked citations. The previously inspected stock Assist browser did not render the Sources card. Other clients require separate testing.
+- Conversation responses have no separate Sources card. Custom API consumers no longer receive Sources metadata in `response.card`. The previously inspected stock Assist browser did not render it. Search evidence and raw provider annotations remain in private native replay state.
 - A normal Assist chat may not expose an attachment button. Attachment testing should use an AI Task surface that advertises attachment support.
 - Image attachments are limited to four files, 10 MiB per file, and 20 MiB total.
 - Real device control depends on Home Assistant entity exposure, aliases, and device reliability.
