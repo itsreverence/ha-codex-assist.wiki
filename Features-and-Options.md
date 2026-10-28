@@ -1,7 +1,5 @@
 # Features and Options
 
-> **Next release.** Version 0.4.10 attaches hidden "Sources" card data to search answers in `response.card`. The stock Home Assistant Assist chat that was inspected did not display it, and other clients can behave differently. The next release removes that data, so apps that read `response.card` will stop receiving it.
-
 Codex Assist has two Home Assistant surfaces, an Assist conversation agent and an AI Task provider. They share one signed-in connection but return different Home Assistant result types.
 
 ## Assist conversations
@@ -25,6 +23,8 @@ When search is used:
 - the current model turn, the conversation context, the model's search queries, and the Home Assistant country setting go to the Codex backend;
 - retrieved results stay available to the model across tool calls and follow-up questions;
 - the integration asks the model to keep raw URLs, markdown links, and source sections out of speech and to name sources in plain words, without guaranteeing that it complies.
+
+Since 0.5.0, search answers no longer include hidden "Sources" data in `response.card`.
 
 Search is disabled for AI Tasks that ask for structured data, so the output keeps its shape. The search endpoint is undocumented and can change upstream. There is no setting to choose between search implementations.
 
