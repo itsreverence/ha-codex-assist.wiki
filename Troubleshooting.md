@@ -67,7 +67,7 @@ A model can appear in the list and still reject a feature for your account. Test
 4. Check the logs for a capability, authentication, quota, timeout, or connection error.
 5. Try another model from your list if the current one does not support search for your account.
 
-Search uses an undocumented upstream endpoint and may vary by model or account. Do not keep retrying quota or authentication failures. If you see repeated failures after the built-in search tool runs, update through HACS to 0.4.8 or newer and restart Home Assistant. You can keep your sign-in and settings.
+Search uses an undocumented upstream endpoint and may vary by model or account. Do not keep retrying quota or authentication failures. If you see repeated failures after the built-in search tool runs, update through the Marketplace or HACS to 0.4.8 or newer and restart Home Assistant. You can keep your sign-in and settings.
 
 ## Search answers show no list of sources
 
@@ -111,9 +111,11 @@ Caught Assist conversation failures produce a fixed short reply, and their failu
 
 Codex Assist allows a long streaming read, but the backend, network, proxy, or Home Assistant pipeline can still fail. Retry once only if the error looks temporary. Reauthenticate for authentication failures, and stop retrying quota or unsupported-feature errors.
 
-## HACS installed an older version
+## An older version is installed
 
-For an installed repository, open HACS, find Codex Assist, and select its three-dot menu, then **Update information**. Confirm the release version, download the update, and restart Home Assistant. Updating information alone does not install the new version.
+On the Marketplace, updates appear under **Settings → Updates**. Install the update there and restart Home Assistant. If no update appears yet, try again later.
+
+On HACS, open HACS, find Codex Assist, and select its three-dot menu, then **Update information**. Confirm the release version, download the update, and restart Home Assistant. Updating information alone does not install the new version.
 
 ## Share diagnostics safely
 
@@ -131,12 +133,12 @@ Do not post tokens, cookies, device codes, private URLs, config entries, or unre
 
 Codex Assist versions before `0.4.7` fail to load the conversation agent and AI Task entity on Home Assistant 2026.10. The logs may mention that `homeassistant.helpers.llm` has no attribute `to_openapi` or `convert`.
 
-Update to Codex Assist `0.4.7` or newer through HACS and restart Home Assistant. You can keep your existing sign-in and settings. See [issue #46](https://github.com/itsreverence/ha-codex-assist/issues/46).
+Update to Codex Assist `0.4.7` or newer through the Marketplace or HACS and restart Home Assistant. You can keep your existing sign-in and settings. See [issue #46](https://github.com/itsreverence/ha-codex-assist/issues/46).
 
 ### Setup or tool handling fails after updating to Home Assistant 2026.9
 
 Codex Assist 0.4.3 can fail with `No module named 'voluptuous_openapi'`, followed by `Platform codex_assist.ai_task not found`. Installing the old library alone can leave Assist failing with `'_Unsupported' object is not iterable`.
 
-Update to Codex Assist `0.4.4` or newer through HACS and restart Home Assistant Core. You can keep the existing integration, sign-in, and settings. If you edited the manifest by hand as a workaround, download the integration again to restore the release files before you restart.
+Update to Codex Assist `0.4.4` or newer through the Marketplace or HACS and restart Home Assistant Core. You can keep the existing integration, sign-in, and settings. If you edited the manifest by hand as a workaround, download the integration again to restore the release files before you restart.
 
 Home Assistant 2026.9 changed its schema converter. The fix uses the converter that pairs with Home Assistant's serializer for both Assist tools and structured AI Tasks. It does not require downgrading Home Assistant or installing Python packages by hand. See [issue #33](https://github.com/itsreverence/ha-codex-assist/issues/33).

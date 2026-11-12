@@ -5,13 +5,23 @@ This page takes you from nothing to a first working request. For the shortest ve
 ## Requirements
 
 - Home Assistant `2026.6.0` or newer.
-- [HACS](https://www.hacs.xyz/docs/use/download/download/) installed.
+- On Home Assistant `2026.11` or newer, nothing else: the built-in [Marketplace](https://www.home-assistant.io/integrations/marketplace/) installs it. On older versions, [HACS](https://www.hacs.xyz/docs/use/download/download/) installed.
 - A ChatGPT account or plan with Codex access.
 - Assist set up in Home Assistant. Codex Assist is a conversation agent, so you need an assistant to attach it to.
 
-## Install through HACS
+## Install
 
-Codex Assist is in the HACS default catalog. You do not add its GitHub repository as a custom repository.
+Codex Assist is in the default catalog. You do not add its GitHub repository as a custom repository.
+
+### Home Assistant 2026.11 or newer
+
+Home Assistant `2026.11` replaced HACS with the built-in Marketplace and moved existing HACS installs over automatically.
+
+1. Go to **Settings → Marketplace**. The first time, read the notice and select **I understand the risks and agree**.
+2. Search for **Codex Assist** and open it.
+3. Select **Install**, confirm the version, and select **Install** again. A new install can usually go straight to setup without a restart. If Home Assistant asks for a restart, a repair reminds you.
+
+### Home Assistant 2026.10 or older
 
 1. In the Home Assistant sidebar, open **HACS**.
 2. Search for **Codex Assist**. To narrow the results, select **Filters** and set **Type** to integration.
@@ -69,6 +79,8 @@ Hosted web search is off by default. Leave it off until ordinary Assist requests
 
 ## After updates
 
-HACS integrations need a Home Assistant restart after an install or an update. If `conversation.codex_assist` does not appear after an update, restart first, then check the logs.
+Updates need a Home Assistant restart, whether they come from the Marketplace or HACS. A HACS install needs one too. If `conversation.codex_assist` does not appear after an update, restart first, then check the logs.
+
+To try a prerelease on the Marketplace, open **Settings → Devices & services → Marketplace**, open the Codex Assist device, enable its **Pre-release** switch entity (it is disabled by default), and turn it on. On HACS, turn on beta versions for the repository. Take a full backup first, and restore that backup to go back.
 
 Next: [Safe Entity Exposure](Safe-Entity-Exposure).

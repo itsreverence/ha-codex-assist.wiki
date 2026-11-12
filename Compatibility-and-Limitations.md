@@ -5,7 +5,7 @@ Codex Assist is experimental pre-1.0 software.
 ## Current support target
 
 - Home Assistant `2026.6.0` or newer.
-- Installation from the default HACS integration catalog.
+- Installation from the default catalog: the built-in Marketplace on Home Assistant `2026.11` and newer, HACS on older versions.
 - ChatGPT or Codex account sign-in through device-code auth.
 - Native Home Assistant Assist conversation-agent registration.
 - Native Home Assistant AI Task registration.
