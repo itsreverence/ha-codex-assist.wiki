@@ -1,6 +1,6 @@
 # Features and Options
 
-Codex Assist has two Home Assistant surfaces, an Assist conversation agent and an AI Task provider. They share one signed-in connection but return different Home Assistant result types.
+Codex Assist has two Home Assistant surfaces: one or more Assist conversation agents, and an AI Task provider. They share one signed-in connection but return different Home Assistant result types.
 
 ## Assist conversations
 
@@ -16,7 +16,7 @@ Home Assistant's list of entities exposed to Assist controls device access. Code
 
 ## Hosted web search
 
-Hosted web search is off by default. Turn it on in the Codex Assist options when you want the model to answer questions about current information.
+Hosted web search is off by default. Turn it on in a conversation agent's or the AI Task entity's settings when you want the model to answer questions about current information.
 
 When search is used:
 
@@ -60,9 +60,13 @@ response_variable: status_result
 
 `ai_task.codex_assist_ai_task` is an example. Replace it with the entity ID of your own Codex Assist AI Task entity, or leave out `entity_id` if you have chosen a preferred AI Task entity in Home Assistant. In later actions, read the field as `{{ status_result.data.summary }}`. Without `structure`, the result is plain text in `{{ status_result.data }}`. For the full list of fields and selectors, see Home Assistant's [AI Task](https://www.home-assistant.io/integrations/ai_task/) documentation.
 
-## Integration options
+## Agent and AI Task settings
 
-Open **Settings → Devices & services → Codex Assist → Configure**. The form keeps everyday controls visible and collapses the less common groups. The [Screenshots and UI Tour](Screenshots-and-UI-Tour) page has an older example of this dialog.
+Since 0.6.0, each conversation agent and the AI Task entity keep their own settings. Open **Settings → Devices & services → Codex Assist** and select the gear icon next to the agent or the AI Task entity. Each form keeps everyday controls visible and collapses the less common groups.
+
+### Add another conversation agent
+
+Select **Add conversation agent** on the same page. Give it a name, a chat model, and its own system prompt. It appears as its own conversation entity, such as `conversation.kitchen_agent`, which you can choose in any Assist pipeline. All agents share the one sign-in. To remove an agent, delete it from its three-dot menu.
 
 ### Everyday settings
 
@@ -72,12 +76,14 @@ Open **Settings → Devices & services → Codex Assist → Configure**. The for
 
 ### Advanced chat settings
 
-- **System prompt** sets standing instructions for the conversation agent. Its multiline editor supports longer Markdown prompts. Start with the default and add only the guidance you need.
+- **System prompt** sets standing instructions for that conversation agent. Its multiline editor supports longer Markdown prompts. Start with the default and add only the guidance you need. The AI Task entity has no system prompt. It uses fixed AI Task instructions.
 - **Reasoning effort** controls how much reasoning a supported model should use. Higher effort can take longer or use more of the account's allowance.
 
 The backend reasoning-summary setting is not shown, because Codex Assist does not expose that summary as a useful Home Assistant result. Existing stored values still work.
 
 ### Image-generation defaults
+
+These belong to the AI Task entity.
 
 - **Image quality** sets the default quality for AI Task image generation.
 - **Image size** chooses square, landscape, or portrait output.
@@ -86,7 +92,7 @@ The values match the request shapes the integration supports.
 
 ## Shared sign-in
 
-Conversation and AI Task requests share one config entry and one token coordinator. If OpenAI invalidates the sign-in, Home Assistant offers to sign in again. You never paste a token.
+Every conversation agent and the AI Task entity share one config entry and one token coordinator. If OpenAI invalidates the sign-in, Home Assistant offers to sign in again. You never paste a token.
 
 ## Behavior notes
 

@@ -8,7 +8,7 @@ Read these in order for a first setup.
 
 1. [Installation](Installation) takes you through the Marketplace or HACS, device-code sign-in, your Assist pipeline, and a first safe request.
 2. [Safe Entity Exposure](Safe-Entity-Exposure) shows how to expose one entity, what leaves Home Assistant, and what to keep unexposed.
-3. [Features and Options](Features-and-Options) covers Assist, hosted web search, AI Task with a data-task example, image generation, and every integration option.
+3. [Features and Options](Features-and-Options) covers Assist, hosted web search, AI Task with a data-task example, image generation, and every agent and AI Task setting.
 4. [Choosing a Model](Choosing-a-Model) explains how the model list is found, what shows when discovery fails, and what to do when a saved model stops working.
 
 ## When something goes wrong

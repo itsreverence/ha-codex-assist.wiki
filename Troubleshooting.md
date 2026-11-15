@@ -55,13 +55,13 @@ Do not fix authentication by copying tokens or cookies from Codex CLI, an editor
 
 ## A model is missing or stopped working
 
-Open the Codex Assist options to refresh your account's model list, then choose a replacement. If the refresh fails, the form shows the last successful list from this session, or fallback suggestions marked as unverified when there is no cache. A saved model that is no longer listed is labeled and kept until you replace it. The picker does not accept typed model names. See [Choosing a Model](Choosing-a-Model).
+Open the affected agent's settings (the gear icon next to it on the Codex Assist integration page) to refresh your account's model list, then choose a replacement. If the refresh fails, the form shows the last successful list from this session, or fallback suggestions marked as unverified when there is no cache. A saved model that is no longer listed is labeled and kept until you replace it. The picker does not accept typed model names. See [Choosing a Model](Choosing-a-Model).
 
 A model can appear in the list and still reject a feature for your account. Test a basic text prompt before you test hosted search or image generation.
 
 ## Hosted web search fails
 
-1. Confirm that **Enable hosted web search** is on in the Codex Assist options.
+1. Confirm that **Enable hosted web search** is on in the settings of the agent or AI Task entity you are using.
 2. Test an ordinary prompt with the same model. If that also fails, fix the model or authentication problem first.
 3. Ask a question that clearly needs current information.
 4. Check the logs for a capability, authentication, quota, timeout, or connection error.
@@ -119,7 +119,7 @@ On HACS, open HACS, find Codex Assist, and select its three-dot menu, then **Upd
 
 ## Share diagnostics safely
 
-Diagnostic exports redact tokens and configured prompts in both entry data and options. Other settings, such as the model and the hosted-search setting, stay visible, and your stored settings are unchanged. The redaction does not cover backups or general Home Assistant logs. Review every file before you share it.
+Diagnostic exports redact tokens and every agent's configured prompt. Other settings, such as the model and the hosted-search setting, stay visible, and your stored settings are unchanged. The redaction does not cover backups or general Home Assistant logs. Review every file before you share it.
 
 ## Where to report issues
 

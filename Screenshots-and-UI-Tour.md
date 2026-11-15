@@ -2,7 +2,15 @@
 
 Codex Assist uses Home Assistant's normal integration, Assist, and AI Task screens. Device safety stays in Home Assistant's Assist exposed-entity settings, not in a separate Codex Assist safety mode. Both screenshots below are examples. They were not recaptured for the current release.
 
+## Integration page (0.6.0)
+
+Since 0.6.0, each conversation agent and the AI Task entity have their own settings, opened from the gear icon next to each.
+
+![Codex Assist integration page with two conversation agents and one AI Task entity](https://raw.githubusercontent.com/itsreverence/ha-codex-assist/main/assets/codex-assist-agents.png)
+
 ## Options dialog (older example from v0.4.3)
+
+Releases before 0.6.0 had a single options dialog.
 
 ![Codex Assist options dialog from v0.4.3](https://raw.githubusercontent.com/itsreverence/ha-codex-assist/main/assets/codex-assist-settings-overview.png)
 

@@ -42,7 +42,7 @@ If sign-in does not start or the code page reports an error, device-code login m
 4. On any device, open that address, sign in with the ChatGPT account you want Home Assistant to use, and enter the code.
 5. Return to Home Assistant and select **Submit**.
 6. If Home Assistant says the code has not been approved yet, wait a few seconds and select **Submit** again.
-7. Choose a chat model from the list. New setups preselect the first model in your account's own priority order. Select **Submit**.
+7. Choose a chat model from the list. New setups preselect the first model in your account's own priority order. Select **Submit**. Setup creates a conversation agent named **Codex Assist** and an AI Task entity named **Codex Assist AI Task**.
 
 **Codex Assist** now appears under **Settings → Devices & services**.
 
@@ -71,9 +71,9 @@ The integration does not change any pipeline by itself.
 
 If the reply is an error or the entity cannot be found, see [Troubleshooting](Troubleshooting).
 
-## Review the options
+## Review the settings
 
-Open **Settings → Devices & services → Codex Assist → Configure** to choose the model, prompt, reasoning controls, hosted web search, and image-generation defaults. [Features and Options](Features-and-Options) explains each setting.
+Open **Settings → Devices & services → Codex Assist** and select the gear icon next to **Codex Assist** to change the conversation agent's model, prompt, reasoning controls, and hosted web search. The gear icon next to **Codex Assist AI Task** opens the AI Task's own settings, including image-generation defaults. To add another conversation agent with its own name, model, and prompt, select **Add conversation agent**. [Features and Options](Features-and-Options#agent-and-ai-task-settings) explains each setting.
 
 Hosted web search is off by default. Leave it off until ordinary Assist requests work.
 
