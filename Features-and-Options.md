@@ -78,8 +78,27 @@ Select **Add conversation agent** on the same page. Give it a name, a chat model
 
 - **System prompt** sets standing instructions for that conversation agent. Its multiline editor supports longer Markdown prompts. Start with the default and add only the guidance you need. The AI Task entity has no system prompt. It uses fixed AI Task instructions.
 - **Reasoning effort** controls how much reasoning a supported model should use. Higher effort can take longer or use more of the account's allowance.
+- **Home Assistant tools** chooses which tool sets the agent may use. See [Home Assistant tools](#home-assistant-tools) below. Since 0.7.0.
 
 The backend reasoning-summary setting is not shown, because Codex Assist does not expose that summary as a useful Home Assistant result. Existing stored values still work.
+
+### Home Assistant tools
+
+Since 0.7.0, each conversation agent chooses which of Home Assistant's LLM APIs it may use. Open the agent's gear icon and expand **Advanced chat settings**. The **Home Assistant tools** list shows every tool set Home Assistant has registered:
+
+- **Device control** is Home Assistant's Assist API, the tools every agent had before 0.7.0. The agent reaches only the entities you expose to Assist. New and existing agents keep this choice unless you change it.
+- **Home Assistant** is Home Assistant's own diagnostics and management API, added in Home Assistant 2026.11. It can read your whole system, including entities you have not exposed, render templates, and run any action. Home Assistant offers it only when an admin user makes the request.
+- Each **MCP server** you connect through Home Assistant's [Model Context Protocol](https://www.home-assistant.io/integrations/mcp/) integration appears under the name that server reports. The agent can use whatever that server offers, and the results go to Codex.
+
+Select several to combine them, or clear every choice for a chat-only agent with no tools. Home Assistant merges the selected tool sets, checks admin-only access, and runs every tool call. Codex Assist adds no service-call path of its own.
+
+Give the wider tool sets to a separate agent, for example an admin agent you use from the Home Assistant app, rather than your everyday voice agent. Voice satellites usually make requests without an admin user, so Home Assistant refuses the **Home Assistant** tool set there. See [Troubleshooting](Troubleshooting#an-agent-replies-error-preparing-llm-api).
+
+Codex Assist leaves out tools that Codex cannot call: names with characters other than letters, digits, `_` and `-`, names over 64 characters, and a tool named `web_search` while hosted web search is on. Each skipped tool is logged at debug level for `custom_components.codex_assist`.
+
+If you remove an MCP server or another integration that provided a selected tool set, the choice stays saved and is labeled "saved; not currently available" until you clear it.
+
+AI Task entities offer Codex no Home Assistant tools.
 
 ### Image-generation defaults
 

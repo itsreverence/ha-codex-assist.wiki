@@ -6,7 +6,9 @@ Codex Assist does not bypass Home Assistant safety controls. It routes control t
 
 Every Assist request sends your message and the instructions Home Assistant builds for the model to OpenAI's Codex service, whether or not hosted web search is on. Those instructions include an overview of the entities you have exposed. In Home Assistant 2026.10 the overview has each entity's names, areas, and aliases, and current states are sent only when the model asks for them. Other versions can differ. Entities you have not exposed are not described.
 
-Exposing an entity therefore does two things. The model can read it, and its name and area leave your network. Expose only what you are comfortable sharing. The [security policy](https://github.com/itsreverence/ha-codex-assist/blob/main/SECURITY.md) has the full data boundaries.
+Exposing an entity therefore does two things. The model can read it, and its name and area leave your network. Expose only what you are comfortable sharing.
+
+This boundary holds for agents that use the default **Device control** tools. Since 0.7.0, an agent can also be given Home Assistant's admin-only **Home Assistant** tools, which reach entities you have not exposed, or tools from an MCP server. See [Home Assistant tools](Features-and-Options#home-assistant-tools) before you widen an agent's tools. The [security policy](https://github.com/itsreverence/ha-codex-assist/blob/main/SECURITY.md) has the full data boundaries.
 
 ## Expose one harmless entity
 

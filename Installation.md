@@ -39,9 +39,9 @@ If sign-in does not start or the code page reports an error, device-code login m
 1. Go to **Settings → Devices & services → Add integration**.
 2. Search for **Codex Assist** and select it.
 3. Select **Submit**. Home Assistant shows a web address and a short code.
-4. On any device, open that address, sign in with the ChatGPT account you want Home Assistant to use, and enter the code.
+4. On any device, open that address, sign in with the ChatGPT account you want Home Assistant to use, and enter the code within 15 minutes.
 5. Return to Home Assistant and select **Submit**.
-6. If Home Assistant says the code has not been approved yet, wait a few seconds and select **Submit** again.
+6. If Home Assistant says the code has not been approved yet, wait a few seconds and select **Submit** again. If the code has expired, select **Submit** for a new one.
 7. Choose a chat model from the list. New setups preselect the first model in your account's own priority order. Select **Submit**. Setup creates a conversation agent named **Codex Assist** and an AI Task entity named **Codex Assist AI Task**.
 
 **Codex Assist** now appears under **Settings → Devices & services**.
@@ -73,7 +73,7 @@ If the reply is an error or the entity cannot be found, see [Troubleshooting](Tr
 
 ## Review the settings
 
-Open **Settings → Devices & services → Codex Assist** and select the gear icon next to **Codex Assist** to change the conversation agent's model, prompt, reasoning controls, and hosted web search. The gear icon next to **Codex Assist AI Task** opens the AI Task's own settings, including image-generation defaults. To add another conversation agent with its own name, model, and prompt, select **Add conversation agent**. [Features and Options](Features-and-Options#agent-and-ai-task-settings) explains each setting.
+Open **Settings → Devices & services → Codex Assist** and select the gear icon next to **Codex Assist** to change the conversation agent's model, prompt, reasoning controls, and hosted web search. The gear icon next to **Codex Assist AI Task** opens the AI Task's own settings, including image-generation defaults. To add another conversation agent with its own name, model, prompt, and tools, select **Add conversation agent**. [Features and Options](Features-and-Options#agent-and-ai-task-settings) explains each setting.
 
 Hosted web search is off by default. Leave it off until ordinary Assist requests work.
 

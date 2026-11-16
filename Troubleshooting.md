@@ -9,13 +9,15 @@ These messages appear in the Home Assistant sign-in dialog. Sign-in has two **Su
 | Message | What to do |
 | --- | --- |
 | That code has not been approved yet. | Finish signing in on the browser page and enter the code. Wait a few seconds, then select **Submit** again. |
+| That code expired after 15 minutes. Submit again to get a new code. | Select **Submit** for a new code, then enter it within 15 minutes. Since 0.7.0. |
 | Codex sign-in failed. Restart setup and try again. | Sign-in could not finish with that code. Close the dialog and start again to get a new code. |
 | Could not request a Codex device code. Check network access from Home Assistant and try again. | Home Assistant could not reach the sign-in service. Check its network access and try again later. If it keeps failing, confirm that device-code login is allowed for your account in OpenAI's [authentication guide](https://learn.chatgpt.com/docs/auth). |
 | Your account returned no visible models. | Try again later, or restart setup with another account. |
 | Choose a model from the displayed list. | Pick one of the models in the dropdown. The list does not accept typed names. |
 | Codex Assist is already configured. | Codex Assist supports one entry. Select **Reconfigure** on the existing entry to sign in again or change accounts. |
 
-If sign-in fails because of a connection problem or an invalid response, retry after the service recovers. If a code cannot be exchanged, restart sign-in to get a new one.
+If sign-in fails because of a connection problem or an invalid response, retry after the service recovers. If a code cannot be exchanged, restart sign-in to get a new one. Since 0.7.0, the Home Assistant log also records the cause of each failure, such as the HTTP status the sign-in service returned. Look for `Could not request a Codex device code` or `Codex device sign-in failed`.
+
 
 ## `conversation.codex_assist` does not appear
 
@@ -23,6 +25,14 @@ If sign-in fails because of a connection problem or an invalid response, retry a
 2. Confirm that **Codex Assist** appears under **Settings → Devices & services**.
 3. Reload the config entry if the integration exists but the conversation entity is missing.
 4. Check the Home Assistant logs for `codex_assist` setup errors.
+
+## An agent replies "Error preparing LLM API"
+
+The agent has the admin-only **Home Assistant** tools selected and the request did not come from an admin user. Voice satellites and many automations make requests without one. Use that agent from an admin account, or give the satellite's pipeline an agent with only **Device control**. See [Home Assistant tools](Features-and-Options#home-assistant-tools).
+
+## An agent does not use an MCP server's tools
+
+Check that the MCP server's tool set is selected under the agent's **Advanced chat settings → Home Assistant tools**, and that the Model Context Protocol integration is loaded. A choice labeled "saved; not currently available" means its integration is not loaded. Codex Assist also leaves out tools whose names Codex cannot call. Enable debug logging for `custom_components.codex_assist` to see which tools were left out and why.
 
 ## Codex Assist appears but Assist does not use it
 
