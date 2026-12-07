@@ -29,9 +29,6 @@ These documents stay in the repository because they are versioned with the code 
 
 - [README](https://github.com/itsreverence/ha-codex-assist#readme) gives the short install and feature overview.
 - [Security Policy](https://github.com/itsreverence/ha-codex-assist/blob/main/SECURITY.md) defines the security and data boundaries.
-- [Architecture](https://github.com/itsreverence/ha-codex-assist/blob/main/docs/ARCHITECTURE.md) explains the implementation flow.
-- [Contributing](https://github.com/itsreverence/ha-codex-assist/blob/main/CONTRIBUTING.md) covers development and pull requests.
-- [Testing](https://github.com/itsreverence/ha-codex-assist/blob/main/docs/TESTING.md) covers local and Home Assistant verification.
-- [Releasing](https://github.com/itsreverence/ha-codex-assist/blob/main/docs/RELEASING.md) is the maintainer release checklist.
+- [Support](https://github.com/itsreverence/ha-codex-assist/blob/main/SUPPORT.md) covers troubleshooting and issue reporting.
 
 Use this wiki as the user manual. Use the repository docs as the source for behavior tied to the code.

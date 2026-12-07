@@ -113,6 +113,15 @@ The values match the request shapes the integration supports.
 
 Every conversation agent and the AI Task entity share one config entry and one token coordinator. If OpenAI invalidates the sign-in, Home Assistant offers to sign in again. You never paste a token.
 
+## Diagnostic usage and token sensors
+
+Since 0.8.0, Codex Assist adds an entry-level **Codex Assist** diagnostic service device (separate from each conversation agent and AI Task device) with 12 diagnostic sensors:
+
+- **Account quota:** **5-hour usage** (`%`), **5-hour usage reset** (timestamp), **Weekly usage** (`%`), **Weekly usage reset** (timestamp), **Bonus resets** (`resets`), and **Extra credits** (disabled by default). Single-window plans populate the weekly sensors automatically. Quota updates on every request from `x-codex-*` response headers and default-account `codex.rate_limits` events, plus a background poll of `GET /backend-api/wham/usage` about every 15 minutes. Account identity fields (`email`, `user_id`, `account_id`) are never read or exposed.
+- **Local Home Assistant counters:** **Input tokens**, **Cached input tokens**, **Output tokens**, **Reasoning tokens**, **Model requests** (`total_increasing`, persisted across restarts), and **Prompt cache hit rate** (`%`, persisted across restarts even if individual counter sensors are disabled). Reauthentication clears account quota and ignores in-flight quota updates from the previous sign-in while keeping local token totals.
+
+Quota data comes from undocumented downstream Codex service endpoints and response headers and may change upstream.
+
 ## Behavior notes
 
 These notes describe how replies behave and which release introduced each behavior.

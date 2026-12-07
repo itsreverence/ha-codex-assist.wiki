@@ -12,6 +12,7 @@ Codex Assist is experimental pre-1.0 software.
 - Home Assistant Assist LLM API tool calls for exposed-entity control.
 - Optional hosted web search.
 - Structured AI Task output, supported image attachments, and image generation.
+- Entry-level diagnostic usage, bonus-reset, and local token sensors (since `0.8.0`).
 
 ## Important caveat
 
@@ -33,6 +34,7 @@ Codex Assist is not:
 ## Known limitations
 
 - Model and feature availability can change upstream and can vary by account.
+- Account quota, bonus-reset, and extra-credit sensors rely on Codex's undocumented `GET /backend-api/wham/usage` endpoint, `x-codex-*` headers, and stream events, which can change upstream or leave unused windows as `unknown` on single-window plans.
 - You may need to sign in again if OpenAI invalidates a token.
 - Hosted web search uses Codex's undocumented standalone search endpoint. A built-in search tool still worked in one live check, which is not evidence that OpenAI retired it.
 - Search answers have no source list you can rely on. Search results stay in memory so follow-up questions work.

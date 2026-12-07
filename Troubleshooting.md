@@ -111,7 +111,7 @@ Update to Codex Assist 0.4.10 or newer and restart Home Assistant. The integrati
 
 Codex Assist asks the model to put a needed clarifying question last. Home Assistant's native check in the tested versions recognizes a final `?`, ASCII `;` (U+003B), or fullwidth `？`. Other punctuation, such as Arabic `؟`, can leave continuation off. The integration keeps the model's language and does not change continuation flags, microphone settings, or timeouts.
 
-The scripted pipeline and ESPHome adapter checks use synthetic backend responses, so they do not prove that a physical satellite listens again. [Issue #62](https://github.com/itsreverence/ha-codex-assist/issues/62) still needs confirmation from the reporter after release. For maintainers, the [live clarification checks](https://github.com/itsreverence/ha-codex-assist/blob/main/docs/TESTING.md#clarification-follow-ups) describe how to test a satellite.
+The scripted pipeline and ESPHome adapter checks use synthetic backend responses, so they do not prove that a physical satellite listens again. [Issue #62](https://github.com/itsreverence/ha-codex-assist/issues/62) still needs confirmation from the reporter after release.
 
 ## Error replies are short but details appear elsewhere
 
